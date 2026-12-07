@@ -13,11 +13,17 @@ interface PortfolioGalleryProps {
   projects: Project[];
 }
 
+const aspectClasses: Record<Project["coverAspect"], string> = {
+  portrait: "aspect-[3/4]",
+  square: "aspect-[4/4.2]",
+  landscape: "aspect-[16/10]",
+};
+
 export function PortfolioGallery({ projects }: PortfolioGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<"Alles" | ProjectCategory>(
     "Alles"
   );
-  const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
+  const [viewMode, setViewMode] = useState<"beeld" | "lijst">("beeld");
 
   const filteredProjects =
     activeCategory === "Alles"
@@ -25,162 +31,125 @@ export function PortfolioGallery({ projects }: PortfolioGalleryProps) {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <section id="werk" className="mx-auto max-w-[1360px] px-6 py-20 md:px-12 md:py-28">
-      {/* Toolbar: Section Title + Filters + View Mode */}
-      <div className="mb-12 flex flex-col gap-6 border-b border-rule pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            Geselecteerd Werk ({String(filteredProjects.length).padStart(2, "0")})
-          </p>
-          <h2 className="mt-2 font-serif text-4xl tracking-tight text-ink md:text-5xl">
-            Projecten &amp; Studies
-          </h2>
+    <section
+      id="werk"
+      className="mx-auto max-w-[1400px] px-6 pb-28 pt-8 md:px-14 md:pb-40"
+    >
+      {/* Minimal text-only filter bar */}
+      <div className="mb-14 flex flex-wrap items-center justify-between gap-6 border-b border-line pb-4 md:mb-20">
+        <div
+          role="tablist"
+          aria-label="Filter op categorie"
+          className="flex flex-wrap items-center gap-6 text-[14px]"
+        >
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`cursor-pointer pb-1 transition-colors ${
+                  isActive
+                    ? "border-b border-ink font-medium text-ink"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 lg:justify-end">
-          {/* Category Filters */}
-          <div
-            role="tablist"
-            aria-label="Filter op categorie"
-            className="flex flex-wrap items-center gap-1.5"
+        <div className="flex items-center gap-5 text-[14px]">
+          <button
+            type="button"
+            onClick={() => setViewMode("beeld")}
+            className={`cursor-pointer transition-colors ${
+              viewMode === "beeld"
+                ? "font-medium text-ink"
+                : "text-ink-muted hover:text-ink"
+            }`}
           >
-            {categories.map((category) => {
-              const isActive = activeCategory === category;
-              const count =
-                category === "Alles"
-                  ? projects.length
-                  : projects.filter((p) => p.category === category).length;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                    isActive
-                      ? "border-ink bg-ink text-paper"
-                      : "border-rule bg-transparent text-ink-muted hover:border-ink hover:text-ink"
-                  }`}
-                >
-                  {category}{" "}
-                  <span className={isActive ? "text-paper/70" : "text-ink-muted/70"}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Grid / Index Switch */}
-          <div className="inline-flex border border-rule">
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              className={`cursor-pointer px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                viewMode === "grid"
-                  ? "bg-paper-elevated text-ink font-medium"
-                  : "text-ink-muted hover:text-ink"
-              }`}
-            >
-              Galerij
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("index")}
-              className={`cursor-pointer border-l border-rule px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                viewMode === "index"
-                  ? "bg-paper-elevated text-ink font-medium"
-                  : "text-ink-muted hover:text-ink"
-              }`}
-            >
-              Index
-            </button>
-          </div>
+            Beeld
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("lijst")}
+            className={`cursor-pointer transition-colors ${
+              viewMode === "lijst"
+                ? "font-medium text-ink"
+                : "text-ink-muted hover:text-ink"
+            }`}
+          >
+            Lijst
+          </button>
         </div>
       </div>
 
-      {/* Asymmetric Editorial Grid View */}
-      {viewMode === "grid" ? (
-        <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-12">
+      {/* Asymmetric Gallery Grid */}
+      {viewMode === "beeld" ? (
+        <div className="grid grid-cols-1 gap-x-14 gap-y-24 md:grid-cols-12 md:gap-y-36">
           {filteredProjects.map((project, idx) => {
-            // Intentional asymmetric rhythm: 7/5 alternating with 5/7
-            const spanClass =
+            const placementClass =
               idx % 4 === 0
-                ? "md:col-span-7"
+                ? "md:col-span-6"
                 : idx % 4 === 1
-                  ? "md:col-span-5 md:mt-16"
+                  ? "md:col-span-5 md:col-start-8 md:mt-24"
                   : idx % 4 === 2
                     ? "md:col-span-5"
-                    : "md:col-span-7 md:mt-10";
-
-            const aspectClass =
-              idx % 4 === 0 || idx % 4 === 3
-                ? "aspect-[4/3]"
-                : "aspect-[4/4.3]";
+                    : "md:col-span-6 md:col-start-7 md:mt-20";
 
             return (
-              <article key={project.slug} className={spanClass}>
+              <article key={project.slug} className={placementClass}>
                 <Link
                   href={`/project/${project.slug}`}
                   className="group block focus:outline-none"
                 >
-                  <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                    <span>
-                      {project.index} / {project.category}
-                    </span>
-                    <span>{project.year}</span>
-                  </div>
-
                   <ProjectArtwork
-                    project={project}
-                    className={`${aspectClass} w-full border border-rule`}
+                    imageSrc={project.imageSrc}
+                    alt={project.title}
+                    className={`${aspectClasses[project.coverAspect]} w-full`}
                   />
 
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <div>
-                      <h3 className="font-serif text-3xl tracking-tight text-ink transition-colors group-hover:text-accent">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">
-                        {project.subtitle}
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-xs text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
-                    >
-                      →
+                  <div className="mt-4 flex items-baseline justify-between gap-4">
+                    <h2 className="text-[18px] font-medium tracking-[-0.015em] text-ink transition-opacity group-hover:opacity-60">
+                      {project.title}
+                    </h2>
+                    <span className="shrink-0 text-[13px] text-ink-muted">
+                      {project.category}, {project.year}
                     </span>
                   </div>
+
+                  <p className="mt-1 max-w-md text-[14px] leading-relaxed text-ink-muted">
+                    {project.subtitle}
+                  </p>
                 </Link>
               </article>
             );
           })}
         </div>
       ) : (
-        /* Editorial Archive Index View */
-        <div className="divide-y divide-rule border-b border-rule">
+        /* Clean Studio Index List */
+        <div className="divide-y divide-line border-b border-line">
           {filteredProjects.map((project) => (
             <Link
               key={project.slug}
               href={`/project/${project.slug}`}
-              className="group grid grid-cols-12 items-center gap-4 py-6 transition-colors hover:bg-paper-elevated/70 md:px-4"
+              className="group grid grid-cols-12 items-baseline gap-4 py-6 transition-colors hover:bg-surface/80 md:px-3"
             >
-              <span className="col-span-2 font-mono text-xs text-ink-muted md:col-span-1">
-                {project.index}
-              </span>
-              <span className="col-span-10 font-serif text-2xl text-ink transition-colors group-hover:text-accent md:col-span-4 md:text-3xl">
+              <span className="col-span-12 text-[20px] font-medium tracking-[-0.02em] text-ink transition-opacity group-hover:opacity-60 md:col-span-4">
                 {project.title}
               </span>
-              <span className="col-span-12 text-sm text-ink-muted md:col-span-4">
+              <span className="col-span-12 text-[14px] text-ink-muted md:col-span-5">
                 {project.subtitle}
               </span>
-              <span className="col-span-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted md:col-span-2">
+              <span className="col-span-6 text-[13px] text-ink-muted md:col-span-2">
                 {project.category}
               </span>
-              <span className="col-span-6 text-right font-mono text-xs text-ink-muted md:col-span-1">
+              <span className="col-span-6 text-right text-[13px] text-ink-muted md:col-span-1">
                 {project.year}
               </span>
             </Link>

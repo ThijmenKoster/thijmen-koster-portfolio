@@ -3,13 +3,14 @@ export type ProjectCategory = "Identiteit" | "Print" | "Digitaal";
 export interface ProjectPlate {
   caption: string;
   imageSrc: string;
-  /** Gebruik "contain" voor drukwerk, dielines of presentatiebladen zodat niets wordt afgesneden */
+  /** "full" voor brede spreads/presentatiebladen, "half" om twee beelden naast elkaar te zetten */
+  layout?: "full" | "half";
+  /** "contain" op lichte galerijmat voor drukwerk/dielines, "cover" voor aflopende foto's/mockups */
   fit?: "cover" | "contain";
 }
 
 export interface Project {
   slug: string;
-  index: string;
   title: string;
   subtitle: string;
   year: string;
@@ -18,230 +19,229 @@ export interface Project {
   role: string;
   tools: string[];
   imageSrc: string;
-  /** Optionele URL voor live webprojecten */
+  /** Natuurlijke beeldverhouding voor de overzichtsgalerij */
+  coverAspect: "portrait" | "square" | "landscape";
   liveUrl?: string;
-  accentColor: string;
-  surfaceColor: string;
-  summary: string;
-  challenge: string;
-  process: string;
-  outcome: string;
+  lead: string;
+  story: string[];
   plates: ProjectPlate[];
 }
 
 export const portfolioProfile = {
   name: "Thijmen Koster",
   role: "Student Mediavormgeven",
-  school: "Mediavormgeven — Portfolio",
   location: "Nederland",
-  availability: "Beschikbaar voor stage & opdrachten",
-  headline: "Vormgeven met rust, structuur en een scherp verhaal.",
-  bio: "Ik ben Thijmen Koster, student Mediavormgeven. Ik ontwerp visuele identiteiten, verpakkingen, redactionele publicaties en moderne websites — van eerste schets en drukwerk-dieline tot live resultaat op het web.",
+  headline: "Identiteit, verpakking, print en web.",
+  bio: "Portfolio van Thijmen Koster — student Mediavormgeven. Een selectie van school- en praktijkprojecten, van handgetekend logo en drukwerk-dieline tot live website.",
   email: "kosterthijmen@gmail.com",
   disciplines: [
-    "Visuele Identiteit & Logo's",
-    "Packaging & Dielines",
-    "Editorial & Magazine Design",
-    "Webdesign & AI-assisted Prototyping",
-    "Campagne & Mockups",
+    "Merkidentiteit & logo-ontwerp",
+    "Verpakkingen & dielines",
+    "Editorial & magazine-opmaak",
+    "Webdesign & AI-assisted prototyping",
+    "Campagne & mockups",
   ],
   tools: [
-    "Adobe Illustrator",
-    "Adobe InDesign",
-    "Adobe Photoshop",
+    "Illustrator",
+    "InDesign",
+    "Photoshop",
     "Figma",
-    "Next.js & AI Workflows",
+    "Next.js",
   ],
   education: [
     {
       period: "Heden",
       title: "MBO Mediavormgeven",
-      place: "Opleiding Mediavormgeven",
-      detail:
-        "Focus op merkidentiteit, typografie, drukwerk (packaging & magazines) en digitale media.",
+      detail: "Merkidentiteit, typografie, drukwerk en digitale media.",
     },
     {
       period: "2025 — 2026",
-      title: "Praktijk- & Studio-opdrachten",
-      place: "Eigen projecten & opdrachten",
-      detail:
-        "Van 8-weeks merktraject (BITE) en boutique hotel-huisstijl (The flying Pegasus) tot live webdesign (MedHemScience).",
+      title: "Projecten & opdrachten",
+      detail: "BITE. (Chew on It), The flying Pegasus, HYGGE magazine en MedHemScience.",
     },
   ],
   socials: [
-    { label: "E-mail", href: "mailto:kosterthijmen@gmail.com" },
-    { label: "MedHemScience Live", href: "https://medhemscience-v3.vercel.app/" },
+    { label: "kosterthijmen@gmail.com", href: "mailto:kosterthijmen@gmail.com" },
+    { label: "medhemscience-v3.vercel.app", href: "https://medhemscience-v3.vercel.app/" },
   ],
 };
 
 export const projects: Project[] = [
   {
     slug: "bite-chew-on-it",
-    index: "01",
     title: "BITE.",
-    subtitle:
-      "Volledig merkconcept, verpakkings-dieline en campagne voor een minimalistisch kauwgommerk",
+    subtitle: "Merkidentiteit, verpakkings-dieline en campagne voor een kauwgommerk",
     year: "2025",
     category: "Identiteit",
-    course: "Project Chew on It (Week 1–8)",
-    role: "Onderzoek, Merkidentiteit, Packaging, Campagne & Webconcept",
-    tools: ["Adobe Illustrator", "Adobe InDesign", "Photoshop"],
+    course: "Chew on It (Week 1–8)",
+    role: "Onderzoek, identiteit, packaging & campagne",
+    tools: ["Illustrator", "InDesign", "Photoshop"],
     imageSrc: "/projects/bite/poster-1.jpg",
-    accentColor: "#141413",
-    surfaceColor: "#EAE6DE",
-    summary:
-      "BITE. ('Leave a taste.') is een volwassen, minimalistisch kauwgommerk voor doelgroep Sem (22) — weg van felgekleurd supermarktsnoep, richting een herbruikbaar matzwart schuifblikje.",
-    challenge:
-      "Hoe zet je een alledaags product als kauwgom neer als een strak, serieus lifestyle-accessoire en houd je die identiteit consequent vol over verpakking, poster, social en web?",
-    process:
-      "In acht weken doorliep ik het hele traject: marktonderzoek, doelgroeppersona, moodboard, handmatige logoschetsen en vectorisatie. Ik beperkte het kleurenpalet bewust tot matzwart (#000000), wit (#FFFFFF) en staalgrijs (#8E8E93) met een strakke schreefloze typografie.",
-    outcome:
-      "Een samenhangend merk met mini-huisstijl, drukklaar verpakkingsontwerp (platte werktekening/dieline met ingrediënten en barcode), A-formaat campagneposter, Instagram-visual en webconcept.",
+    coverAspect: "portrait",
+    lead: "BITE. ('Leave a taste.') is een minimalistisch kauwgommerk voor doelgroep Sem (22) — weg van felgekleurd supermarktsnoep, richting een herbruikbaar matzwart schuifblikje.",
+    story: [
+      "In acht weken doorliep ik het volledige ontwerpproces: marktonderzoek, doelgroeppersona, moodboard, handmatige logoschetsen en vectorisatie. Het kleurenpalet bleef bewust beperkt tot matzwart (#000000), wit (#FFFFFF) en staalgrijs (#8E8E93).",
+      "Het resultaat is één herkenbare lijn over alle middelen: een mini-huisstijl, een drukklare verpakkings-dieline (met ingrediëntenlijst en barcode), campagneposter, Instagram-uiting en webconcept.",
+    ],
     plates: [
       {
-        caption: "Mini-huisstijl: logo, kleurenpalet (#000000, #FFFFFF, #8E8E93) en typografie",
-        imageSrc: "/projects/bite/huisstijl-1.jpg",
-        fit: "contain",
+        caption: "Campagneposter — A-formaat",
+        imageSrc: "/projects/bite/poster-1.jpg",
+        layout: "half",
+        fit: "cover",
       },
       {
-        caption: "Packaging Dieline — drukklaar metalen schuifblikje (slider tin)",
-        imageSrc: "/projects/bite/dieline-1.jpg",
-        fit: "contain",
-      },
-      {
-        caption: "Social media / Instagram-uiting in lijn met de campagne",
+        caption: "Instagram-uiting in lijn met de campagne",
         imageSrc: "/projects/bite/instagram.jpg",
+        layout: "half",
+        fit: "cover",
+      },
+      {
+        caption: "Mini-huisstijl — logo, kleurcodes en typografie",
+        imageSrc: "/projects/bite/huisstijl-1.jpg",
+        layout: "full",
         fit: "contain",
       },
       {
-        caption: "Webconcept voor BITE. — online presentatie en shop-opzet",
+        caption: "Packaging dieline — platte werktekening voor metalen schuifblikje",
+        imageSrc: "/projects/bite/dieline-1.jpg",
+        layout: "full",
+        fit: "contain",
+      },
+      {
+        caption: "Webconcept voor BITE.",
         imageSrc: "/projects/bite/webconcept-1.jpg",
+        layout: "full",
         fit: "contain",
       },
       {
-        caption: "Vooronderzoek: Moodboard voor sfeer, materiaal en uitstraling",
+        caption: "Moodboard — materiaal en sfeer",
         imageSrc: "/projects/bite/moodboard.jpg",
+        layout: "half",
         fit: "contain",
       },
       {
-        caption: "Schetsfase: verkenning van logo- en beeldmerkvormen",
+        caption: "Logoschetsen — vormonderzoek",
         imageSrc: "/projects/bite/logoschetsen.png",
+        layout: "half",
         fit: "contain",
       },
       {
-        caption: "Doelgroepprofiel & Persona — Sem (22)",
+        caption: "Doelgroepprofiel & persona — Sem (22)",
         imageSrc: "/projects/bite/persona.jpg",
+        layout: "full",
         fit: "contain",
       },
     ],
   },
   {
     slug: "the-flying-pegasus",
-    index: "02",
     title: "The flying Pegasus",
-    subtitle:
-      "Logo, kleurenpalet, menukaart en kledingmockups voor een boutique hotel & wellness",
+    subtitle: "Huisstijl, menukaart en bedrijfskleding voor een boutique hotel & wellness",
     year: "2026",
     category: "Identiteit",
-    course: "Skills Opdracht — Huisstijl & Vectorisatie",
-    role: "Logo-ontwerp, Illustrator Vectorisatie, Print & Mockups",
-    tools: ["Adobe Illustrator", "Adobe InDesign", "Photoshop"],
+    course: "Skills Opdracht — Vectorisatie & Huisstijl",
+    role: "Logo-ontwerp, vectorisatie, drukwerk & mockups",
+    tools: ["Illustrator", "InDesign", "Photoshop"],
     imageSrc: "/projects/pegasus/mockup-polo.jpg",
-    accentColor: "#7E74A8",
-    surfaceColor: "#ECE9F3",
-    summary:
-      "Een verfijnde visuele identiteit voor The flying Pegasus (Boutique Hotel & Wellness), gericht op een rustige, verzorgde uitstraling voor de millennial-doelgroep (30–45).",
-    challenge:
-      "Een handgetekende Pegasus-schets omzetten naar een vloeiend, professioneel vectorlogo dat zowel verfijnd oogt op drukwerk als herkenbaar blijft op bedrijfskleding.",
-    process:
-      "Ik vectoriseerde het beeldmerk met strakke Bézier-curven in Illustrator en combineerde een zachte lavendel-hoofdkleur (#C6C0E1) met eikenhoutaccent (#B89B7A), saliegroen en antraciet. Voor de typografie koppelde ik Cormorant Garamond aan Lato Light.",
-    outcome:
-      "Een complete logopresentatie (hoofdlogo, monochrome en diapositieve variant), tweezijdige menukaart en realistische toepassingen op receptie-polo's en restaurant-schorten.",
+    coverAspect: "square",
+    lead: "Een rustige, verzorgde identiteit voor The flying Pegasus (Boutique Hotel & Wellness), afgestemd op een millennial-doelgroep tussen 30 en 45 jaar.",
+    story: [
+      "De handgetekende Pegasus-schets heb ik in Illustrator gevectoriseerd met vloeiende Bézier-curven. Als hoofdkleur koos ik zacht lavendel (#C6C0E1), gecombineerd met eikenhoutaccent (#B89B7A), saliegroen en diep antraciet.",
+      "De identiteit is uitgewerkt in een complete logopresentatie (hoofd-, monochrome en diapositieve variant), een tweezijdige menukaart met Cormorant Garamond en Lato Light, en toepassingen op receptie-polo's en restaurant-schorten.",
+    ],
     plates: [
       {
-        caption: "Logopresentatie, varianten en kleurenpalet (lavendel, houtaccent, saliegroen, antraciet)",
-        imageSrc: "/projects/pegasus/logo-presentatie-1.jpg",
-        fit: "contain",
-      },
-      {
-        caption: "Toepassing — Mockup restaurant-schort met geborduurd logo",
-        imageSrc: "/projects/pegasus/mockup-schort.jpg",
+        caption: "Receptie-polo met geborduurd logo",
+        imageSrc: "/projects/pegasus/mockup-polo.jpg",
+        layout: "half",
         fit: "cover",
       },
       {
-        caption: "Menukaart — voorzijde / lay-out in huisstijl",
-        imageSrc: "/projects/pegasus/menukaart-1.jpg",
+        caption: "Restaurant-schort in huisstijl",
+        imageSrc: "/projects/pegasus/mockup-schort.jpg",
+        layout: "half",
+        fit: "cover",
+      },
+      {
+        caption: "Logopresentatie, varianten en kleurenpalet",
+        imageSrc: "/projects/pegasus/logo-presentatie-1.jpg",
+        layout: "full",
         fit: "contain",
       },
       {
-        caption: "Menukaart — binnenzijde en typografische hiërarchie",
+        caption: "Menukaart — voorzijde",
+        imageSrc: "/projects/pegasus/menukaart-1.jpg",
+        layout: "half",
+        fit: "contain",
+      },
+      {
+        caption: "Menukaart — binnenzijde",
         imageSrc: "/projects/pegasus/menukaart-2.jpg",
+        layout: "half",
         fit: "contain",
       },
     ],
   },
   {
     slug: "hygge-wintereditie",
-    index: "03",
     title: "HYGGE — Wintereditie",
-    subtitle:
-      "Redactioneel lifestylemagazine met focus op rust, fotografie en typografisch ritme",
+    subtitle: "Redactioneel lifestylemagazine in InDesign",
     year: "2026",
     category: "Print",
     course: "Editorial & Magazine Design",
-    role: "Vormgeving & Art Direction (samen met Dennis Knapper)",
-    tools: ["Adobe InDesign", "Photoshop"],
+    role: "Vormgeving (met Dennis Knapper)",
+    tools: ["InDesign", "Photoshop"],
     imageSrc: "/projects/hygge/page-01.jpg",
-    accentColor: "#9E2A2B",
-    surfaceColor: "#EFECE6",
-    summary:
-      "De wintereditie van lifestylemagazine HYGGE: een redactionele uitgave rond warmte, rust en kleine geluksmomenten, opgebouwd met ruime marges en contrast tussen klassieke schreefletters en moderne fotografie.",
-    challenge:
-      "Verschillende rubrieken — van voorwoord en inhoudsopgave tot kort nieuws en een sfeervolle Chocomel-productshoot — samenbrengen in één rustig, samenhangend bladritme.",
-    process:
-      "Samen met Dennis Knapper ontwierp ik het basisraster, de omslag met zwart-wit portret en rood script-accent, en de eerste redactionele spreads met ruime witruimte en sprekende paginanummering.",
-    outcome:
-      "Een verzorgde magazine-opmaak in InDesign waarin typografie en fotografie elkaar versterken zonder dat de pagina's druk aanvoelen.",
+    coverAspect: "portrait",
+    lead: "De wintereditie van lifestylemagazine HYGGE: een redactionele uitgave rond warmte, rust en fotografie, met ruime marges en een helder bladritme.",
+    story: [
+      "Samen met Dennis Knapper ontwierp ik de omslag — een zwart-wit portret met klassieke serif-kop en rood script-accent — en de redactionele spreads voor het voorwoord, de inhoudsopgave, kort nieuws en de Chocomel-productshoot.",
+      "Door per spread te wisselen tussen veel witruimte en een volvlak-foto blijft het magazine rustig leesbaar en visueel afwisselend.",
+    ],
     plates: [
       {
-        caption: "Spread 01 — Voorwoord, colofon en genummerde inhoudsopgave",
+        caption: "Omslag — Wintereditie",
+        imageSrc: "/projects/hygge/page-01.jpg",
+        layout: "full",
+        fit: "contain",
+      },
+      {
+        caption: "Spread 01 — Voorwoord, colofon en inhoudsopgave",
         imageSrc: "/projects/hygge/page-02.jpg",
+        layout: "full",
         fit: "contain",
       },
       {
         caption: "Spread 02 — Kort nieuws & Chocomel productshoot (fotografie: Melissa Sijbesma)",
         imageSrc: "/projects/hygge/page-03.jpg",
+        layout: "full",
         fit: "contain",
       },
     ],
   },
   {
     slug: "medhemscience",
-    index: "04",
     title: "MedHemScience",
-    subtitle:
-      "Moderne corporate website voor een medisch technologiebedrijf in Emmen (AI-assisted design & build)",
+    subtitle: "Website voor een medisch technologiebedrijf in Emmen",
     year: "2026",
     category: "Digitaal",
-    course: "Webdesign & AI-workflow",
-    role: "Concept, Art Direction, Webdesign & AI-assisted Development",
-    tools: ["Next.js", "Tailwind CSS", "AI-assisted Workflow", "Vercel"],
+    course: "Webdesign & AI-assisted build",
+    role: "Art direction, webdesign & AI-assisted development",
+    tools: ["Next.js", "Tailwind CSS", "AI-workflow", "Vercel"],
     imageSrc: "/projects/medhemscience/cover.jpg",
+    coverAspect: "landscape",
     liveUrl: "https://medhemscience-v3.vercel.app/",
-    accentColor: "#1D4E89",
-    surfaceColor: "#EAF0F6",
-    summary:
-      "Een heldere, vertrouwenwekkende website voor MedHemScience B.V. in Emmen — specialist in HemoFreeze® cryopreservatiezakken en medische cleanroom contract manufacturing (CMO).",
-    challenge:
-      "Complexe medische productie- en kwaliteitsinformatie (QA-to-QA, 600 mL & 1000 mL cryobags) vertalen naar een toegankelijke, moderne website met klinische rust en duidelijke call-to-actions.",
-    process:
-      "Ik combineerde eigen vormgevingskeuzes (strak verticaal raster, diep marineblauw, helder wit en gelaagde diagonale kleurbanden uit het logo) met moderne AI-tools om snel van ontwerp naar een werkende, live website op Vercel te komen.",
-    outcome:
-      "Een snelle, responsieve productie-website die direct online te bekijken is via Vercel.",
+    lead: "Corporate website voor MedHemScience B.V. in Emmen — specialist in HemoFreeze® cryopreservatiezakken en medische cleanroom contract manufacturing.",
+    story: [
+      "De uitdaging was om specialistische medische en kwaliteitsinformatie (QA-to-QA, 600 mL & 1000 mL cryobags) helder, rustig en direct scanbaar te presenteren.",
+      "Met een strak verticaal raster, diep marineblauw, helder wit en diagonale kleurbanden uit het logo — gebouwd met behulp van moderne AI-tools en live gezet op Vercel.",
+    ],
     plates: [
       {
-        caption: "Desktop hero-sectie — 'Preserving Innovation, Advancing Quality' met diagonaal kleurverloop en kerncijfers",
+        caption: "Desktop-overzicht — hero-sectie met kerngegevens en navigatie",
         imageSrc: "/projects/medhemscience/cover.jpg",
+        layout: "full",
         fit: "contain",
       },
     ],

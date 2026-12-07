@@ -1,59 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f5f0;
-  --paper-elevated: #efece5;
-  --ink: #141413;
-  --ink-muted: #5e5c56;
-  --rule: #dcd8ce;
-  --accent: #d9411e;
+  --bg: #ffffff;
+  --surface: #f5f5f4;
+  --ink: #0e0e0e;
+  --ink-muted: #666666;
+  --line: #e6e6e6;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-elevated: var(--paper-elevated);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-rule: var(--rule);
-  --color-accent: var(--accent);
-  --font-serif: var(--font-instrument-serif);
-  --font-sans: var(--font-jakarta-sans);
-  --font-mono: var(--font-jetbrains-mono);
+  --color-line: var(--line);
+  --font-sans: var(--font-schibsted);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
 }
 
 body {
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-jakarta-sans), system-ui, sans-serif;
+  font-family: var(--font-schibsted), -apple-system, BlinkMacSystemFont, sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: #ffffff;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-fade-up-delay {
-  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  background-color: var(--ink);
+  color: var(--bg);
 }

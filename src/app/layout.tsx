@@ -1,72 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { portfolioProfile } from "@/data/portfolio";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
 export const metadata: Metadata = {
-  title: `${portfolioProfile.name} — Design Portfolio`,
+  title: `${portfolioProfile.name} — Mediavormgeven`,
   description: portfolioProfile.bio,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="nl"
-      className={`${instrumentSerif.variable} ${jakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-paper text-ink">
-        <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-6 md:px-12">
+    <html lang="nl" className={`${schibsted.variable} h-full`}>
+      <body className="min-h-full flex flex-col bg-bg text-ink">
+        <header className="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 md:px-14">
             <Link
               href="/"
-              className="group inline-flex items-baseline gap-3 text-sm tracking-tight"
+              className="text-[15px] font-medium tracking-[-0.015em] text-ink transition-opacity hover:opacity-60"
             >
-              <span className="font-medium text-ink transition-colors group-hover:text-accent">
-                {portfolioProfile.name}
-              </span>
-              <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:inline">
-                / Portfolio
-              </span>
+              {portfolioProfile.name}
             </Link>
 
             <nav
               aria-label="Hoofdnavigatie"
-              className="flex items-center gap-6 text-xs font-mono uppercase tracking-[0.12em] text-ink-muted md:gap-8"
+              className="flex items-center gap-7 text-[14px] text-ink-muted md:gap-10"
             >
-              <Link
-                href="/#werk"
-                className="transition-colors hover:text-ink"
-              >
+              <Link href="/#werk" className="transition-colors hover:text-ink">
                 Werk
               </Link>
-              <Link
-                href="/#over"
-                className="transition-colors hover:text-ink"
-              >
+              <Link href="/#over" className="transition-colors hover:text-ink">
                 Over
               </Link>
               <Link
@@ -81,14 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <div className="flex-1">{children}</div>
 
-        <footer className="border-t border-rule">
-          <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-6 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between md:px-12">
-            <p className="font-mono uppercase tracking-[0.12em]">
-              © 2026 {portfolioProfile.name} — {portfolioProfile.school}
-            </p>
-            <p className="font-mono uppercase tracking-[0.12em]">
-              Geselecteerd Werk &amp; Archief
-            </p>
+        <footer className="mt-24 border-t border-line">
+          <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-6 py-8 text-[13px] text-ink-muted sm:flex-row sm:items-center sm:justify-between md:px-14">
+            <p>© 2026 {portfolioProfile.name}</p>
+            <p>{portfolioProfile.role}</p>
           </div>
         </footer>
       </body>

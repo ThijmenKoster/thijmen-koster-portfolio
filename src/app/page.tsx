@@ -1,51 +1,18 @@
-import Link from "next/link";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 import { portfolioProfile, projects } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
     <main>
-      {/* Editorial Hero */}
-      <section className="border-b border-rule">
-        <div className="mx-auto max-w-[1360px] px-6 pb-20 pt-16 md:px-12 md:pb-28 md:pt-24">
-          <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            <span className="inline-flex items-center gap-2.5">
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              {portfolioProfile.school}
-            </span>
-            <span>{portfolioProfile.availability}</span>
-          </div>
-
-          <h1 className="animate-fade-up mt-10 max-w-5xl font-serif text-5xl leading-[1.03] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
+      {/* Opening Statement — pure typography & generous whitespace */}
+      <section className="mx-auto max-w-[1400px] px-6 pb-20 pt-20 md:px-14 md:pb-32 md:pt-32">
+        <div className="max-w-4xl">
+          <h1 className="text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[4.25rem]">
             {portfolioProfile.headline}
           </h1>
-
-          <div className="animate-fade-up-delay mt-14 grid grid-cols-1 gap-10 border-t border-rule pt-8 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                {portfolioProfile.role}
-              </p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                {portfolioProfile.location}
-              </p>
-            </div>
-
-            <div className="md:col-span-5">
-              <p className="text-base leading-relaxed text-ink/90">
-                {portfolioProfile.bio}
-              </p>
-            </div>
-
-            <div className="flex items-start md:col-span-3 md:justify-end">
-              <Link
-                href="#werk"
-                className="inline-flex items-center gap-3 border border-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                Bekijk werk
-                <span aria-hidden="true">↓</span>
-              </Link>
-            </div>
-          </div>
+          <p className="mt-8 max-w-xl text-[16px] leading-[1.6] text-ink-muted sm:text-[17px]">
+            {portfolioProfile.bio}
+          </p>
         </div>
       </section>
 
@@ -53,65 +20,38 @@ export default function HomePage() {
       <PortfolioGallery projects={projects} />
 
       {/* Over & Opleiding */}
-      <section id="over" className="border-t border-rule bg-paper-elevated/60">
-        <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-12 md:py-28">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                Over &amp; Opleiding
-              </p>
-              <h2 className="mt-3 font-serif text-4xl leading-tight text-ink md:text-5xl">
-                Onderzoekend, nauwkeurig en altijd met oog voor detail.
-              </h2>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-muted">
-                Tijdens mijn designopleiding combineer ik grafische basisprincipes
-                — typografie, kleur en raster — met interactieve digitale
-                concepten. Ik werk graag van eerste schets tot afgewerkt
-                eindproduct.
-              </p>
+      <section id="over" className="border-t border-line">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-[14px] font-medium text-ink">Over</h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-14 sm:grid-cols-2 lg:col-span-8">
               <div>
-                <h3 className="border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Disciplines
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-ink">
+                <h3 className="text-[13px] text-ink-muted">Disciplines</h3>
+                <ul className="mt-4 space-y-2 text-[15px] text-ink">
                   {portfolioProfile.disciplines.map((item) => (
-                    <li key={item} className="flex items-center justify-between">
-                      <span>{item}</span>
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
 
-                <h3 className="mt-10 border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Tools
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {portfolioProfile.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="border border-rule bg-paper px-3 py-1 font-mono text-[11px] text-ink-muted"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="mt-12 text-[13px] text-ink-muted">Tools</h3>
+                <p className="mt-4 text-[15px] leading-relaxed text-ink">
+                  {portfolioProfile.tools.join(" · ")}
+                </p>
               </div>
 
               <div>
-                <h3 className="border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Opleiding
-                </h3>
-                <div className="mt-4 space-y-6">
+                <h3 className="text-[13px] text-ink-muted">Opleiding</h3>
+                <div className="mt-4 space-y-8">
                   {portfolioProfile.education.map((edu) => (
                     <div key={edu.title}>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
-                        {edu.period}
+                      <p className="text-[13px] text-ink-muted">{edu.period}</p>
+                      <p className="mt-1 text-[15px] font-medium text-ink">
+                        {edu.title}
                       </p>
-                      <p className="mt-1 font-medium text-ink">{edu.title}</p>
-                      <p className="text-xs text-ink-muted">{edu.place}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
                         {edu.detail}
                       </p>
                     </div>
@@ -124,42 +64,25 @@ export default function HomePage() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="border-t border-rule">
-        <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-12 md:py-28">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                Contact
+      <section id="contact" className="border-t border-line">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-32">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-baseline">
+            <div className="lg:col-span-4">
+              <h2 className="text-[14px] font-medium text-ink">Contact</h2>
+            </div>
+
+            <div className="lg:col-span-8">
+              <p className="max-w-lg text-[16px] leading-relaxed text-ink-muted">
+                Beschikbaar voor een stageplaats of een ontwerpproject. Stuur
+                gerust een bericht.
               </p>
-              <h2 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-6xl">
-                Samenwerken, stage of kennismaken?
-              </h2>
+
               <a
                 href={`mailto:${portfolioProfile.email}`}
-                className="mt-6 inline-block border-b border-ink pb-1 font-serif text-2xl italic text-ink transition-colors hover:border-accent hover:text-accent sm:text-4xl"
+                className="mt-6 inline-block text-2xl font-medium tracking-[-0.025em] text-ink underline decoration-line underline-offset-8 transition-colors hover:decoration-ink sm:text-4xl"
               >
                 {portfolioProfile.email}
               </a>
-            </div>
-
-            <div className="md:col-span-4 md:text-right">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                Socials
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
-                {portfolioProfile.socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
-                    >
-                      {social.label} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
