@@ -23,8 +23,24 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} — ${portfolioProfile.name}`,
+    title: project.title,
     description: project.lead,
+    alternates: {
+      canonical: `/project/${project.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      locale: "nl_NL",
+      url: `https://thijmenkoster.nl/project/${project.slug}`,
+      title: `${project.title} — ${portfolioProfile.name}`,
+      description: project.lead,
+      images: [
+        {
+          url: project.imageSrc,
+          alt: project.title,
+        },
+      ],
+    },
   };
 }
 
