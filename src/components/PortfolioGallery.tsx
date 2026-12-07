@@ -111,6 +111,7 @@ export function PortfolioGallery({ projects }: PortfolioGalleryProps) {
                   <ProjectArtwork
                     imageSrc={project.imageSrc}
                     videoSrc={project.videoSrc}
+                    priority={idx === 0}
                     alt={project.title}
                     className={`${aspectClasses[project.coverAspect]} w-full`}
                   />
