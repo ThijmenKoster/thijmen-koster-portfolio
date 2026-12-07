@@ -35,3 +35,79 @@ body {
   background-color: var(--ink);
   color: var(--bg);
 }
+
+/* v2 Motion System */
+@keyframes v2Marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes v2SheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes v2FadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes v2WordCycle {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.v2-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: v2Marquee 38s linear infinite;
+}
+
+.v2-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.v2-sheet-in {
+  animation: v2SheetIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.v2-fade-in {
+  animation: v2FadeIn 0.28s ease-out both;
+}
+
+.v2-word-cycle {
+  animation: v2WordCycle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-marquee-track {
+    animation: none;
+  }
+  .v2-sheet-in,
+  .v2-fade-in,
+  .v2-word-cycle {
+    animation: none;
+  }
+}
