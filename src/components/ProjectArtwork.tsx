@@ -1,5 +1,7 @@
 interface ProjectArtworkProps {
   imageSrc: string;
+  videoSrc?: string;
+  interactiveVideo?: boolean;
   alt: string;
   fit?: "cover" | "contain";
   className?: string;
@@ -7,10 +9,31 @@ interface ProjectArtworkProps {
 
 export function ProjectArtwork({
   imageSrc,
+  videoSrc,
+  interactiveVideo = false,
   alt,
   fit = "cover",
   className = "",
 }: ProjectArtworkProps) {
+  if (videoSrc) {
+    return (
+      <div className={`relative overflow-hidden bg-ink ${className}`}>
+        <video
+          src={videoSrc}
+          poster={imageSrc}
+          controls={interactiveVideo}
+          autoPlay={!interactiveVideo}
+          muted={!interactiveVideo}
+          loop={!interactiveVideo}
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={`relative overflow-hidden bg-surface ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

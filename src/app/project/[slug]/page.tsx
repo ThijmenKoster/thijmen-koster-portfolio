@@ -114,12 +114,17 @@ export default async function ProjectDetailPage({
             plate.layout === "half" ? "md:col-span-6" : "md:col-span-12";
 
           return (
-            <figure key={plate.imageSrc} className={`${spanClass} space-y-3`}>
+            <figure
+              key={plate.videoSrc ?? plate.imageSrc}
+              className={`${spanClass} space-y-3`}
+            >
               <ProjectArtwork
                 imageSrc={plate.imageSrc}
+                videoSrc={plate.videoSrc}
+                interactiveVideo={Boolean(plate.videoSrc)}
                 alt={plate.caption}
                 fit={plate.fit ?? "contain"}
-                className="w-full"
+                className={plate.videoSrc ? "aspect-video w-full" : "w-full"}
               />
               <figcaption className="text-[13px] text-ink-muted">
                 {plate.caption}

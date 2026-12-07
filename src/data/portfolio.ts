@@ -1,8 +1,9 @@
-export type ProjectCategory = "Identiteit" | "Print" | "Digitaal";
+export type ProjectCategory = "Identiteit" | "Print" | "Digitaal" | "Motion";
 
 export interface ProjectPlate {
   caption: string;
   imageSrc: string;
+  videoSrc?: string;
   /** "full" voor brede spreads/presentatiebladen, "half" om twee beelden naast elkaar te zetten */
   layout?: "full" | "half";
   /** "contain" op lichte galerijmat voor drukwerk/dielines, "cover" voor aflopende foto's/mockups */
@@ -19,6 +20,7 @@ export interface Project {
   role: string;
   tools: string[];
   imageSrc: string;
+  videoSrc?: string;
   /** Natuurlijke beeldverhouding voor de overzichtsgalerij */
   coverAspect: "portrait" | "square" | "landscape";
   liveUrl?: string;
@@ -31,15 +33,15 @@ export const portfolioProfile = {
   name: "Thijmen Koster",
   role: "Student Mediavormgeven",
   location: "Nederland",
-  headline: "Identiteit, verpakking, print en web.",
-  bio: "Portfolio van Thijmen Koster — student Mediavormgeven. Een selectie van school- en praktijkprojecten, van handgetekend logo en drukwerk-dieline tot live website.",
+  headline: "Identiteit, verpakking, print, motion en web.",
+  bio: "Portfolio van Thijmen Koster — student Mediavormgeven. Een selectie van school- en praktijkprojecten, van handgetekend logo en drukwerk-dieline tot video-edit en live website.",
   email: "kosterthijmen@gmail.com",
   disciplines: [
     "Merkidentiteit & logo-ontwerp",
     "Verpakkingen & dielines",
     "Editorial & magazine-opmaak",
+    "Video-editing & motion overlays",
     "Webdesign & AI-assisted prototyping",
-    "Campagne & mockups",
   ],
   tools: [
     "Illustrator",
@@ -246,6 +248,45 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "movefit-promo",
+    title: "MoveFit Promo",
+    subtitle: "Korte promovideo met UI-data-overlays en strakke montage",
+    year: "2026",
+    category: "Motion",
+    course: "Video & Motion Design",
+    role: "Montage, color grading & UI-motion overlays",
+    tools: ["Premiere Pro", "After Effects"],
+    imageSrc: "/projects/movefit/poster.jpg",
+    videoSrc: "/projects/movefit/promo.mp4",
+    coverAspect: "landscape",
+    lead: "Een korte, ritmische promovideo van 12 seconden voor de fitness-app MoveFit, waarin donkere gymbeelden worden gecombineerd met live UI-data en merktypografie.",
+    story: [
+      "Het doel was om in een paar seconden de sfeer en functie van MoveFit over te brengen: sets loggen, progressie bijhouden en PR's direct zichtbaar maken in beeld.",
+      "Door het donkere kleurpalet van de beelden te koppelen aan het heldere blauw en wit uit het MoveFit-logo blijft de interface-overlay strak leesbaar over de actie heen.",
+    ],
+    plates: [
+      {
+        caption: "Volledige promovideo (1080p, met geluid)",
+        imageSrc: "/projects/movefit/poster.jpg",
+        videoSrc: "/projects/movefit/promo.mp4",
+        layout: "full",
+        fit: "cover",
+      },
+      {
+        caption: "Still — 'Log elke set' typografie over actiebeeld",
+        imageSrc: "/projects/movefit/still-set.jpg",
+        layout: "half",
+        fit: "cover",
+      },
+      {
+        caption: "Still — MoveFit intro- en eindbeeldmerk",
+        imageSrc: "/projects/movefit/still-logo.jpg",
+        layout: "half",
+        fit: "cover",
+      },
+    ],
+  },
 ];
 
 export const categories: ("Alles" | ProjectCategory)[] = [
@@ -253,6 +294,7 @@ export const categories: ("Alles" | ProjectCategory)[] = [
   "Identiteit",
   "Print",
   "Digitaal",
+  "Motion",
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
