@@ -7,9 +7,9 @@ import { portfolioProfile } from "@/data/portfolio";
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isV2 = pathname === "/v2" || pathname.startsWith("/v2/");
+  const isHome = pathname === "/";
 
-  if (isV2) {
+  if (isHome) {
     return <>{children}</>;
   }
 

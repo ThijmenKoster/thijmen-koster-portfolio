@@ -706,7 +706,7 @@ export function V2Portfolio() {
             className={`mt-10 flex flex-col gap-3 border-t pt-6 text-[12px] uppercase tracking-[0.1em] sm:flex-row sm:items-center sm:justify-between ${lightRule} ${lightMuted}`}
           >
             <span>© 2026 Thijmen Koster — Mediavormgeven</span>
-            <span>v2 Concept · thijmenkoster.nl/v2</span>
+            <span>thijmenkoster.nl · Nederland</span>
           </div>
         </div>
       </footer>
