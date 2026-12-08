@@ -31,7 +31,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <Link href="/#werk" className="transition-colors hover:text-ink">
               Werk
             </Link>
-            <Link href="/#over" className="transition-colors hover:text-ink">
+            <Link href="/over" className="transition-colors hover:text-ink">
               Over
             </Link>
             <Link

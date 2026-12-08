@@ -71,6 +71,10 @@ const structuredDataJsonLd = {
       jobTitle: portfolioProfile.role,
       description: portfolioProfile.bio,
       knowsAbout: portfolioProfile.disciplines,
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: "MBO Mediavormgeven",
+      },
       sameAs: ["https://github.com/ThijmenKoster"],
     },
     {

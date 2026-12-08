@@ -247,6 +247,12 @@ export function PortfolioExperience() {
               Aanpak
             </a>
             <a
+              href="/over"
+              className="transition-opacity hover:opacity-100 hover:text-current"
+            >
+              Over
+            </a>
+            <a
               href="#contact"
               className="transition-opacity hover:opacity-100 hover:text-current"
             >
