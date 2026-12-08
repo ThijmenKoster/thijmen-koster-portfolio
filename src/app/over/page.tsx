@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Is Thijmen Koster beschikbaar voor een stage of ontwerpopdracht?",
-    a: "Ja, Thijmen is beschikbaar voor een stageplaats binnen Mediavormgeven/design en voor losse ontwerp- of webopdrachten. Contact opnemen kan direct via kosterthijmen@gmail.com.",
+    a: "Ja, Thijmen is beschikbaar voor een stageplaats binnen Mediavormgeven/design en voor losse ontwerp- of webopdrachten. Contact opnemen kan direct via hallo@thijmenkoster.nl.",
   },
 ];
 

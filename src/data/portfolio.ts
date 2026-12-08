@@ -35,7 +35,7 @@ export const portfolioProfile = {
   location: "Nederland",
   headline: "Identiteit, verpakking, print, motion en web.",
   bio: "Portfolio van Thijmen Koster — student Mediavormgeven. Een selectie van school- en praktijkprojecten, van handgetekend logo en drukwerk-dieline tot video-edit en live website.",
-  email: "kosterthijmen@gmail.com",
+  email: "hallo@thijmenkoster.nl",
   disciplines: [
     "Merkidentiteit & logo-ontwerp",
     "Verpakkingen & dielines",
@@ -63,7 +63,7 @@ export const portfolioProfile = {
     },
   ],
   socials: [
-    { label: "kosterthijmen@gmail.com", href: "mailto:kosterthijmen@gmail.com" },
+    { label: "hallo@thijmenkoster.nl", href: "mailto:hallo@thijmenkoster.nl" },
     { label: "medhemscience-v3.vercel.app", href: "https://medhemscience-v3.vercel.app/" },
   ],
 };
