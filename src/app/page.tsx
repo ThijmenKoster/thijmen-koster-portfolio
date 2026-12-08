@@ -1,5 +1,5 @@
-import { V2Portfolio } from "@/components/v2/V2Portfolio";
+import { PortfolioExperience } from "@/components/portfolio/PortfolioExperience";
 
 export default function HomePage() {
-  return <V2Portfolio />;
+  return <PortfolioExperience />;
 }

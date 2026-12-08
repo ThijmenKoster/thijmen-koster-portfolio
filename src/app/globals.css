@@ -36,8 +36,7 @@ body {
   color: var(--bg);
 }
 
-/* v2 Motion System */
-@keyframes v2Marquee {
+@keyframes marqueeScroll {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -46,7 +45,7 @@ body {
   }
 }
 
-@keyframes v2SheetIn {
+@keyframes sheetSlideIn {
   from {
     opacity: 0;
     transform: translate3d(48px, 0, 0);
@@ -57,7 +56,7 @@ body {
   }
 }
 
-@keyframes v2FadeIn {
+@keyframes overlayFadeIn {
   from {
     opacity: 0;
   }
@@ -66,7 +65,7 @@ body {
   }
 }
 
-@keyframes v2WordCycle {
+@keyframes wordCycle {
   0% {
     opacity: 0;
     filter: blur(6px);
@@ -79,35 +78,35 @@ body {
   }
 }
 
-.v2-marquee-track {
+.marquee-track {
   display: flex;
   width: max-content;
-  animation: v2Marquee 38s linear infinite;
+  animation: marqueeScroll 38s linear infinite;
 }
 
-.v2-marquee-track.is-paused {
+.marquee-track.is-paused {
   animation-play-state: paused;
 }
 
-.v2-sheet-in {
-  animation: v2SheetIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+.sheet-in {
+  animation: sheetSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.v2-fade-in {
-  animation: v2FadeIn 0.28s ease-out both;
+.fade-in {
+  animation: overlayFadeIn 0.28s ease-out both;
 }
 
-.v2-word-cycle {
-  animation: v2WordCycle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+.word-cycle {
+  animation: wordCycle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-marquee-track {
+  .marquee-track {
     animation: none;
   }
-  .v2-sheet-in,
-  .v2-fade-in,
-  .v2-word-cycle {
+  .sheet-in,
+  .fade-in,
+  .word-cycle {
     animation: none;
   }
 }

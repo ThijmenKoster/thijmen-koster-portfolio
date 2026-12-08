@@ -40,9 +40,9 @@ export function CaseStudySheet({
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
-      className="v2-fade-in fixed inset-0 z-50 flex flex-col bg-[#161815]/85 backdrop-blur-md lg:flex-row"
+      className="fade-in fixed inset-0 z-50 flex flex-col bg-[#161815]/85 backdrop-blur-md lg:flex-row"
     >
-      {/* Left Pinned Stage (Melike-inspired split-screen backdrop) */}
+      {/* Left Pinned Stage */}
       <div
         onClick={onClose}
         className="relative hidden flex-1 cursor-pointer flex-col justify-between p-10 text-[#EEEDE6] lg:flex"
@@ -91,9 +91,8 @@ export function CaseStudySheet({
         </div>
       </div>
 
-      {/* Right Editorial Paper Sheet (Melike-inspired rounded top-left corner) */}
-      <div className="v2-sheet-in relative flex h-full w-full flex-col overflow-y-auto bg-[#FFFFFF] text-[#161815] shadow-2xl lg:mt-4 lg:h-[calc(100%-1rem)] lg:w-[58%] lg:max-w-[820px] lg:rounded-tl-[36px]">
-        {/* Sticky top sheet bar */}
+      {/* Right Editorial Paper Sheet */}
+      <div className="sheet-in relative flex h-full w-full flex-col overflow-y-auto bg-[#FFFFFF] text-[#161815] shadow-2xl lg:mt-4 lg:h-[calc(100%-1rem)] lg:w-[58%] lg:max-w-[820px] lg:rounded-tl-[36px]">
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5E4DC] bg-[#FFFFFF]/95 px-6 py-5 backdrop-blur-md md:px-12">
           <span className="text-[12px] uppercase tracking-[0.12em] text-[#6A6A62]">
             {project.category} · {project.year}
@@ -108,7 +107,6 @@ export function CaseStudySheet({
           </button>
         </div>
 
-        {/* Sheet Body */}
         <div className="px-6 py-10 md:px-12 md:py-14">
           <h2 className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[#161815] sm:text-5xl">
             {project.title}
@@ -118,7 +116,6 @@ export function CaseStudySheet({
             {project.lead}
           </p>
 
-          {/* 2-Column Metadata Grid with 1px hairline */}
           <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[#E5E4DC] py-6 text-[14px]">
             <div>
               <dt className="text-[11px] uppercase tracking-[0.12em] text-[#6A6A62]">
@@ -142,7 +139,6 @@ export function CaseStudySheet({
             </div>
           </dl>
 
-          {/* Narrative */}
           <div className="mt-8 space-y-4 text-[15px] leading-[1.7] text-[#45453F]">
             {project.story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -165,7 +161,6 @@ export function CaseStudySheet({
             </div>
           )}
 
-          {/* Full Visual Plates */}
           <div className="mt-12 space-y-10">
             {project.plates.map((plate) => (
               <figure
@@ -210,7 +205,6 @@ export function CaseStudySheet({
             ))}
           </div>
 
-          {/* Next Project Footer inside Sheet */}
           <div className="mt-16 flex items-center justify-between border-t border-[#E5E4DC] pt-8">
             <button
               type="button"

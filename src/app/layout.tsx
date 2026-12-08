@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SiteChrome } from "@/components/SiteChrome";
-import { portfolioProfile } from "@/data/portfolio";
+import { portfolioProfile, projects } from "@/data/portfolio";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -56,16 +56,39 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
+const structuredDataJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: portfolioProfile.name,
-  url: SITE_URL,
-  email: `mailto:${portfolioProfile.email}`,
-  jobTitle: portfolioProfile.role,
-  description: portfolioProfile.bio,
-  knowsAbout: portfolioProfile.disciplines,
-  sameAs: ["https://github.com/ThijmenKoster"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: portfolioProfile.name,
+      url: SITE_URL,
+      email: `mailto:${portfolioProfile.email}`,
+      jobTitle: portfolioProfile.role,
+      description: portfolioProfile.bio,
+      knowsAbout: portfolioProfile.disciplines,
+      sameAs: ["https://github.com/ThijmenKoster"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: `${portfolioProfile.name} — Mediavormgeven Portfolio`,
+      inLanguage: "nl-NL",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "ItemList",
+      name: "Geselecteerd Werk — Thijmen Koster",
+      itemListElement: projects.map((project, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${SITE_URL}/project/${project.slug}`,
+        name: project.title,
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -74,7 +97,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-bg text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredDataJsonLd),
+          }}
         />
         <SiteChrome>{children}</SiteChrome>
       </body>
