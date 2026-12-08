@@ -18,27 +18,57 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    q: "Wat maakt Thijmen Koster precies?",
+    a: "Thijmen Koster is student Mediavormgeven in Nederland en ontwerpt merkidentiteiten, logo's, verpakkings-dielines (zoals voor BITE.), redactionele magazines (HYGGE), korte promovideo's met UI-overlays (MoveFit) en moderne websites (MedHemScience).",
+  },
+  {
+    q: "Met welke programma's en technieken werkt Thijmen Koster?",
+    a: "Voor grafisch ontwerp en drukwerk werkt Thijmen met Adobe Illustrator, Adobe InDesign, Adobe Photoshop en Figma. Voor motion gebruikt hij Premiere Pro en After Effects, en voor webprojecten Next.js, Tailwind CSS en Cloudflare.",
+  },
+  {
+    q: "Is Thijmen Koster beschikbaar voor een stage of ontwerpopdracht?",
+    a: "Ja, Thijmen is beschikbaar voor een stageplaats binnen Mediavormgeven/design en voor losse ontwerp- of webopdrachten. Contact opnemen kan direct via kosterthijmen@gmail.com.",
+  },
+];
+
 const profilePageJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: "https://thijmenkoster.nl/over",
-  name: "Over Thijmen Koster — Mediavormgeven",
-  inLanguage: "nl-NL",
-  mainEntity: {
-    "@type": "Person",
-    "@id": "https://thijmenkoster.nl/#person",
-    name: portfolioProfile.name,
-    url: "https://thijmenkoster.nl",
-    email: `mailto:${portfolioProfile.email}`,
-    jobTitle: portfolioProfile.role,
-    description: portfolioProfile.bio,
-    knowsAbout: portfolioProfile.disciplines,
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "MBO Mediavormgeven",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      url: "https://thijmenkoster.nl/over",
+      name: "Over Thijmen Koster — Mediavormgeven",
+      inLanguage: "nl-NL",
+      mainEntity: {
+        "@type": "Person",
+        "@id": "https://thijmenkoster.nl/#person",
+        name: portfolioProfile.name,
+        url: "https://thijmenkoster.nl",
+        email: `mailto:${portfolioProfile.email}`,
+        jobTitle: portfolioProfile.role,
+        description: portfolioProfile.bio,
+        knowsAbout: portfolioProfile.disciplines,
+        alumniOf: {
+          "@type": "EducationalOrganization",
+          name: "MBO Mediavormgeven",
+        },
+        sameAs: ["https://github.com/ThijmenKoster"],
+      },
     },
-    sameAs: ["https://github.com/ThijmenKoster"],
-  },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+  ],
 };
 
 export default function OverPage() {
@@ -160,7 +190,7 @@ export default function OverPage() {
       </section>
 
       {/* Direct links to all case studies */}
-      <section className="pt-20">
+      <section className="border-b border-line py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="text-[14px] font-medium text-ink">
@@ -184,6 +214,28 @@ export default function OverPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Veelgestelde vragen (for humans & AI search) */}
+      <section className="pt-20">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-[14px] font-medium text-ink">
+              Veelgestelde vragen
+            </h2>
+          </div>
+
+          <dl className="divide-y divide-line border-y border-line lg:col-span-8">
+            {faqs.map((item) => (
+              <div key={item.q} className="py-6">
+                <dt className="text-[16px] font-medium text-ink">{item.q}</dt>
+                <dd className="mt-2.5 text-[15px] leading-[1.65] text-ink-muted">
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </main>
