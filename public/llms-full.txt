@@ -1,0 +1,60 @@
+# Thijmen Koster — Mediavormgeven Portfolio (Volledig Overzicht)
+
+> Thijmen Koster is een Nederlandse student Mediavormgeven en ontwerper, gespecialiseerd in merkidentiteit, logo-ontwerp, verpakkingen (dielines), editorial & magazine-opmaak, video-editing/motion en modern webdesign.
+
+- Officiële website: https://thijmenkoster.nl
+- E-mail: kosterthijmen@gmail.com
+- GitHub: https://github.com/ThijmenKoster
+- Opleiding: MBO Mediavormgeven (Nederland)
+- Beschikbaarheid: Beschikbaar voor stage en ontwerpopdrachten
+
+---
+
+## Disciplines & Tools
+
+- **Disciplines:** Merkidentiteit & logo-ontwerp, verpakkingen & dielines, editorial & magazine-opmaak, video-editing & motion overlays, webdesign & AI-assisted prototyping.
+- **Tools:** Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Figma, Premiere Pro, After Effects, Next.js, Tailwind CSS, Cloudflare.
+
+---
+
+## Projecten (Case Studies)
+
+### 1. BITE. (Chew on It) — 2025
+- URL: https://thijmenkoster.nl/project/bite-chew-on-it
+- Categorie: Identiteit & Packaging
+- Rol: Onderzoek, identiteit, packaging & campagne
+- Tools: Adobe Illustrator, Adobe InDesign, Adobe Photoshop
+- Samenvatting: BITE. ('Leave a taste.') is een minimalistisch kauwgommerk voor doelgroep Sem (22) — weg van felgekleurd supermarktsnoep, richting een herbruikbaar matzwart schuifblikje (slider tin).
+- Proces & Resultaat: In acht weken is het hele traject doorlopen: marktonderzoek, doelgroeppersona, moodboard, handmatige logoschetsen en vectorisatie met een strak palet van matzwart (#000000), wit (#FFFFFF) en staalgrijs (#8E8E93). Opgelieverd met mini-huisstijl, drukklare verpakkings-dieline (met ingrediëntenlijst en barcode), campagneposter, Instagram-uiting en webconcept.
+
+### 2. The flying Pegasus — 2026
+- URL: https://thijmenkoster.nl/project/the-flying-pegasus
+- Categorie: Identiteit & Print
+- Rol: Logo-ontwerp, Illustrator vectorisatie, drukwerk & mockups
+- Tools: Adobe Illustrator, Adobe InDesign, Adobe Photoshop
+- Samenvatting: Een verfijnde visuele identiteit voor The flying Pegasus (Boutique Hotel & Wellness), afgestemd op een millennial-doelgroep tussen 30 en 45 jaar.
+- Proces & Resultaat: Handgetekende Pegasus-schets gevectoriseerd met vloeiende Bézier-curven in Illustrator. Kleurenpalet met lavendel (#C6C0E1), eikenhoutaccent (#B89B7A), saliegroen en antraciet, gecombineerd met Cormorant Garamond en Lato Light. Uitgewerkt in een logopresentatie (hoofd-, monochrome en diapositieve variant), tweezijdige menukaart en mockups voor receptie-polo's en restaurant-schorten.
+
+### 3. HYGGE — Wintereditie — 2026
+- URL: https://thijmenkoster.nl/project/hygge-wintereditie
+- Categorie: Print / Editorial
+- Rol: Vormgeving (samen met Dennis Knapper)
+- Tools: Adobe InDesign, Adobe Photoshop
+- Samenvatting: De wintereditie van lifestylemagazine HYGGE: een redactionele uitgave rond warmte, rust en fotografie, opgebouwd met ruime marges en een helder bladritme.
+- Proces & Resultaat: Ontwerp van de omslag (zwart-wit portret met klassieke schreefletter en rood script-accent) en redactionele spreads voor voorwoord, colofon, inhoudsopgave, kort nieuws en een Chocomel-productshoot.
+
+### 4. MedHemScience — 2026
+- URL: https://thijmenkoster.nl/project/medhemscience
+- Live website: https://medhemscience-v3.vercel.app/
+- Categorie: Digitaal / Webdesign
+- Rol: Art direction, webdesign & AI-assisted development
+- Tools: Next.js, Tailwind CSS, AI-workflow, Vercel
+- Samenvatting: Corporate website voor MedHemScience B.V. in Emmen — specialist in HemoFreeze® cryopreservatiezakken (600 mL & 1000 mL) en medische cleanroom contract manufacturing (CMO).
+- Proces & Resultaat: Specialistische medische en QA-to-QA kwaliteitsinformatie vertaald naar een heldere, rustige website met strak verticaal raster, diep marineblauw, wit en diagonale kleurbanden uit het logo.
+
+### 5. MoveFit Promo — 2026
+- URL: https://thijmenkoster.nl/project/movefit-promo
+- Categorie: Motion & Video
+- Rol: Montage, color grading & UI-motion overlays
+- Tools: Premiere Pro, After Effects
+- Samenvatting: Korte, ritmische promovideo van 12 seconden (1080p) voor fitness-app MoveFit, waarin donkere gymbeelden worden gecombineerd met live UI-data-overlays (Bench Press New PR 100 kg, Set 3) en merktypografie.

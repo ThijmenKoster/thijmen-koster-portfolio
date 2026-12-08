@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   creator: portfolioProfile.name,
   alternates: {
     canonical: "/",
+    types: {
+      "text/markdown": "/llms.txt",
+    },
   },
   openGraph: {
     type: "website",

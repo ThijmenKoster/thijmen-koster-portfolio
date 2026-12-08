@@ -57,8 +57,32 @@ export default async function ProjectDetailPage({
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
+  const creativeWorkJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.lead,
+    url: `https://thijmenkoster.nl/project/${project.slug}`,
+    image: `https://thijmenkoster.nl${project.imageSrc}`,
+    dateCreated: project.year,
+    genre: project.category,
+    inLanguage: "nl-NL",
+    creator: {
+      "@type": "Person",
+      "@id": "https://thijmenkoster.nl/#person",
+      name: portfolioProfile.name,
+      url: "https://thijmenkoster.nl",
+    },
+  };
+
   return (
     <main className="mx-auto max-w-[1400px] px-6 pb-20 pt-10 md:px-14 md:pt-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(creativeWorkJsonLd),
+        }}
+      />
       {/* Back navigation */}
       <div className="mb-14">
         <Link
