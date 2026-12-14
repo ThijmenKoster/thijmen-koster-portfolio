@@ -168,7 +168,17 @@ export default async function ProjectDetailPage({
                 interactiveVideo={Boolean(plate.videoSrc)}
                 alt={plate.caption}
                 fit={plate.fit ?? "contain"}
-                className={plate.videoSrc ? "aspect-video w-full" : "w-full"}
+                className={
+                  plate.videoSrc
+                    ? "aspect-video w-full"
+                    : plate.aspect === "portrait"
+                      ? "aspect-[3/4] w-full"
+                      : plate.aspect === "square"
+                        ? "aspect-square w-full"
+                        : plate.aspect === "landscape"
+                          ? "aspect-[16/10] w-full"
+                          : "w-full"
+                }
               />
               <figcaption className="text-[13px] text-ink-muted">
                 {plate.caption}

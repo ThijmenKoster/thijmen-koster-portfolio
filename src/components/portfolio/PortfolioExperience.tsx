@@ -238,10 +238,10 @@ export function PortfolioExperience() {
           darkMode ? "bg-[#121411]/92" : "bg-[#EEEDE6]/92"
         } ${headerVisible ? "translate-y-0" : "-translate-y-full"}`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between px-6 md:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between gap-2 px-5 sm:px-6 md:px-12">
           <a
             href="#top"
-            className="text-[15px] font-semibold uppercase tracking-[0.06em]"
+            className="shrink-0 whitespace-nowrap text-[14px] font-semibold uppercase tracking-[0.06em] sm:text-[15px]"
           >
             Thijmen Koster
           </a>
@@ -282,10 +282,10 @@ export function PortfolioExperience() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href="/over"
-              className={`text-[13px] font-medium md:hidden ${lightMuted}`}
+              className={`whitespace-nowrap text-[13px] font-medium md:hidden ${lightMuted}`}
             >
               Over
             </a>
@@ -293,26 +293,40 @@ export function PortfolioExperience() {
               type="button"
               onClick={() => setDarkMode((d) => !d)}
               aria-label="Wissel licht en donker thema"
-              className={`inline-flex cursor-pointer border px-2.5 py-1.5 text-[12px] font-medium transition-colors sm:px-3 sm:py-2 ${
+              className={`inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border text-[12px] font-medium transition-colors sm:h-auto sm:w-auto sm:px-3 sm:py-2 ${
                 darkMode
                   ? "border-[#EEEDE6]/25 text-[#EEEDE6]/80 hover:border-[#EEEDE6] hover:text-[#EEEDE6]"
                   : "border-[#161815]/20 text-[#6A6A62] hover:border-[#161815] hover:text-[#161815]"
               }`}
             >
-              {darkMode ? "Licht" : "Donker"}
+              <span className="hidden sm:inline">
+                {darkMode ? "Licht" : "Donker"}
+              </span>
+              <span className="sm:hidden" aria-hidden="true">
+                {darkMode ? (
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="1.5">
+                    <circle cx="8" cy="8" r="3.2" />
+                    <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current">
+                    <path d="M13.4 10.6A5.6 5.6 0 0 1 5.4 2.6a.5.5 0 0 0-.7-.6A6.5 6.5 0 1 0 14 11.3a.5.5 0 0 0-.6-.7Z" />
+                  </svg>
+                )}
+              </span>
             </button>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className={`group inline-flex cursor-pointer items-center gap-3 border py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-colors ${
+              className={`group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border py-1 pl-3 pr-1 text-[12px] font-medium transition-colors sm:gap-3 sm:py-1.5 sm:pl-4 sm:pr-1.5 sm:text-[13px] ${
                 darkMode
                   ? "border-[#EEEDE6]/30 text-[#EEEDE6] hover:border-[#EEEDE6]"
                   : "border-[#161815]/30 text-[#161815] hover:border-[#161815]"
               }`}
             >
-              <span>{copiedEmail ? "Mail gekopieerd ✓" : "Mail mij"}</span>
+              <span>{copiedEmail ? "Gekopieerd ✓" : "Mail mij"}</span>
               <span
-                className={`inline-flex h-7 w-7 items-center justify-center text-[13px] transition-transform group-hover:translate-x-0.5 ${
+                className={`inline-flex h-6 w-6 items-center justify-center text-[12px] transition-transform group-hover:translate-x-0.5 sm:h-7 sm:w-7 sm:text-[13px] ${
                   darkMode
                     ? "bg-[#EEEDE6] text-[#161815]"
                     : "bg-[#161815] text-[#EEEDE6]"

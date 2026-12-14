@@ -9,6 +9,8 @@ export interface ProjectPlate {
   layout?: "full" | "half";
   /** "contain" op lichte galerijmat voor drukwerk/dielines, "cover" voor aflopende foto's/mockups */
   fit?: "cover" | "contain";
+  /** Optionele beeldverhouding zodat naast elkaar geplaatste foto's exact gelijk uitlijnen */
+  aspect?: "portrait" | "square" | "landscape";
 }
 
 export interface Project {
@@ -291,12 +293,14 @@ export const projects: Project[] = [
         imageSrc: "/projects/drachten/foto-reuzenrad.jpg",
         layout: "half",
         fit: "cover",
+        aspect: "portrait",
       },
       {
         caption: "Detailfoto — Tegenlicht en silhouet uit het hoofdstuk Nieuwe Ogen",
         imageSrc: "/projects/drachten/foto-bomen.jpg",
         layout: "half",
         fit: "cover",
+        aspect: "portrait",
       },
       {
         caption: "Spread — Water & Groen (reflectie en contrast)",

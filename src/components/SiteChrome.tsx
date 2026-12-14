@@ -27,10 +27,10 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-bg text-ink">
       <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between px-6 md:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between gap-2 px-5 sm:px-6 md:px-12">
           <Link
             href="/"
-            className="text-[15px] font-semibold uppercase tracking-[0.06em] text-ink transition-opacity hover:opacity-65"
+            className="shrink-0 whitespace-nowrap text-[14px] font-semibold uppercase tracking-[0.06em] text-ink transition-opacity hover:opacity-65 sm:text-[15px]"
           >
             {portfolioProfile.name}
           </Link>
@@ -64,20 +64,20 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <Link
               href="/#werk"
-              className="text-[13px] font-medium text-ink-muted md:hidden"
+              className="whitespace-nowrap text-[13px] font-medium text-ink-muted md:hidden"
             >
               Werk
             </Link>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group inline-flex cursor-pointer items-center gap-3 border border-ink/30 py-1.5 pl-4 pr-1.5 text-[13px] font-medium text-ink transition-colors hover:border-ink"
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border border-ink/30 py-1 pl-3 pr-1 text-[12px] font-medium text-ink transition-colors hover:border-ink sm:gap-3 sm:py-1.5 sm:pl-4 sm:pr-1.5 sm:text-[13px]"
             >
-              <span>{copiedEmail ? "Mail gekopieerd ✓" : "Mail mij"}</span>
-              <span className="inline-flex h-7 w-7 items-center justify-center bg-ink text-[13px] text-bg transition-transform group-hover:translate-x-0.5">
+              <span>{copiedEmail ? "Gekopieerd ✓" : "Mail mij"}</span>
+              <span className="inline-flex h-6 w-6 items-center justify-center bg-ink text-[12px] text-bg transition-transform group-hover:translate-x-0.5 sm:h-7 sm:w-7 sm:text-[13px]">
                 →
               </span>
             </button>
