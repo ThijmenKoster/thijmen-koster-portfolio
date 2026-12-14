@@ -1,6 +1,6 @@
 # Thijmen Koster — Mediavormgeven Portfolio (Volledig Overzicht)
 
-> Thijmen Koster is een Nederlandse student Mediavormgeven en ontwerper, gespecialiseerd in merkidentiteit, logo-ontwerp, verpakkingen (dielines), editorial & magazine-opmaak, video-editing/motion en modern webdesign.
+> Thijmen Koster is een Nederlandse student Mediavormgeven en ontwerper, gespecialiseerd in merkidentiteit, logo-ontwerp, verpakkingen (dielines), editorial & magazine-opmaak, stadsfotografie (Lightroom), video-editing/motion en modern webdesign.
 
 - Officiële website: https://thijmenkoster.nl
 - E-mail: hallo@thijmenkoster.nl
@@ -12,8 +12,8 @@
 
 ## Disciplines & Tools
 
-- **Disciplines:** Merkidentiteit & logo-ontwerp, verpakkingen & dielines, editorial & magazine-opmaak, video-editing & motion overlays, webdesign & AI-assisted prototyping.
-- **Tools:** Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Figma, Premiere Pro, After Effects, Next.js, Tailwind CSS, Cloudflare.
+- **Disciplines:** Merkidentiteit & logo-ontwerp, verpakkingen & dielines, editorial & magazine-opmaak, stadsfotografie & Lightroom-grading, video-editing & motion overlays, webdesign & AI-assisted prototyping.
+- **Tools:** Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Adobe Lightroom, Figma, Premiere Pro, After Effects, Next.js, Tailwind CSS, Cloudflare.
 
 ---
 
@@ -52,7 +52,15 @@
 - Samenvatting: Corporate website voor MedHemScience B.V. in Emmen — specialist in HemoFreeze® cryopreservatiezakken (600 mL & 1000 mL) en medische cleanroom contract manufacturing (CMO).
 - Proces & Resultaat: Specialistische medische en QA-to-QA kwaliteitsinformatie vertaald naar een heldere, rustige website met strak verticaal raster, diep marineblauw, wit en diagonale kleurbanden uit het logo.
 
-### 5. MoveFit Promo — 2026
+### 5. Drachten in Beeld — 2026
+- URL: https://thijmenkoster.nl/project/drachten-in-beeld
+- Categorie: Print / Fotografie
+- Rol: Locatiefotografie, Lightroom-nabewerking & redactionele opmaak
+- Tools: Adobe Lightroom, Adobe InDesign
+- Samenvatting: Fotoboek voor nieuwe bewoners en bezoekers rond Drachten, opgebouwd uit eigen locatiefotografie (architectuur, onderwijs, straatbeeld, water en groen) en contrastrijk zwart-wit werk zoals Medisch Centrum De Poort.
+- Proces & Resultaat: Eigen stadsfoto's nabewerkt in Adobe Lightroom tot een consequente cyaan-en-baksteentoon naast strak zwart-wit, en opgemaakt in Adobe InDesign met primaire kleurvlakken als openingsritme.
+
+### 6. MoveFit Promo — 2026
 - URL: https://thijmenkoster.nl/project/movefit-promo
 - Categorie: Motion & Video
 - Rol: Montage, color grading & UI-motion overlays

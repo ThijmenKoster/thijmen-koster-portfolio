@@ -9,6 +9,7 @@ const CYCLING_DISCIPLINES = [
   "identiteiten",
   "verpakkingen",
   "magazines",
+  "fotoboeken",
   "video-edits",
   "websites",
 ];
@@ -58,6 +59,15 @@ const DISCIPLINE_INDEX = [
     imageSrc: "/projects/medhemscience/cover.jpg",
     projectSlug: "medhemscience",
     mat: "web" as const,
+  },
+  {
+    id: "06",
+    title: "Fotografie & Lightroom",
+    summary:
+      "Eigen locatiefotografie en kleurgrading in Adobe Lightroom als basis voor drukwerk en redactionele projecten zoals Drachten in Beeld.",
+    imageSrc: "/projects/drachten/cover.jpg",
+    projectSlug: "drachten-in-beeld",
+    mat: "dark" as const,
   },
 ];
 
@@ -492,7 +502,7 @@ export function PortfolioExperience() {
                 <div className="mt-14 grid grid-cols-2 gap-8 border-t border-[#EEEDE6]/15 pt-8 sm:grid-cols-3">
                   <div>
                     <p className="text-3xl font-medium tracking-[-0.03em]">
-                      05
+                      {String(projects.length).padStart(2, "0")}
                     </p>
                     <p className="mt-1 text-[13px] text-[#EEEDE6]/60">
                       Geselecteerde projecten
@@ -500,10 +510,10 @@ export function PortfolioExperience() {
                   </div>
                   <div>
                     <p className="text-3xl font-medium tracking-[-0.03em]">
-                      4+
+                      5+
                     </p>
                     <p className="mt-1 text-[13px] text-[#EEEDE6]/60">
-                      Disciplines: print tot web
+                      Disciplines: foto tot web
                     </p>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
@@ -532,7 +542,7 @@ export function PortfolioExperience() {
                   Geselecteerd Werk
                 </p>
                 <h2 className="text-4xl font-medium leading-[1.06] tracking-[-0.035em] sm:text-5xl">
-                  Vijf projecten van schets tot eindproduct.
+                  Zes projecten van schets tot eindproduct.
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:text-right">

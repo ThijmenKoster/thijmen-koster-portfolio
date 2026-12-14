@@ -1,6 +1,6 @@
 # Thijmen Koster — Mediavormgeven Portfolio
 
-> Portfolio van Thijmen Koster, student Mediavormgeven in Nederland. Specialisaties: merkidentiteit, logo-ontwerp, verpakkingen (dielines), editorial & magazine-opmaak, video-editing/motion en modern webdesign.
+> Portfolio van Thijmen Koster, student Mediavormgeven in Nederland. Specialisaties: merkidentiteit, logo-ontwerp, verpakkingen (dielines), editorial & magazine-opmaak, stadsfotografie (Lightroom), video-editing/motion en modern webdesign.
 
 - Website: https://thijmenkoster.nl
 - Over mij: https://thijmenkoster.nl/over
@@ -14,9 +14,10 @@
 - [The flying Pegasus](https://thijmenkoster.nl/project/the-flying-pegasus): Gevectoriseerd logo, kleurenpalet, tweezijdige menukaart en kledingmockups voor een boutique hotel & wellness (2026).
 - [HYGGE — Wintereditie](https://thijmenkoster.nl/project/hygge-wintereditie): Redactioneel lifestylemagazine in Adobe InDesign, vormgegeven samen met Dennis Knapper (2026).
 - [MedHemScience](https://thijmenkoster.nl/project/medhemscience): Moderne corporate website voor MedHemScience B.V. in Emmen (HemoFreeze® cryopreservatie & medische CMO), gebouwd met Next.js en AI-assisted workflow (2026). Live: https://medhemscience-v3.vercel.app/
+- [Drachten in Beeld](https://thijmenkoster.nl/project/drachten-in-beeld): Fotoboek voor nieuwe bewoners en eigen stadsfotografie in kleur en zwart-wit, nabewerkt in Lightroom en opgemaakt in Adobe InDesign (2026).
 - [MoveFit Promo](https://thijmenkoster.nl/project/movefit-promo): Korte promovideo (1080p) met color grading en UI-data-overlays voor fitness-app MoveFit (2026).
 
 ## Tools & Disciplines
 
-- Disciplines: Merkidentiteit & logo-ontwerp, verpakkingen & dielines, editorial & magazine-opmaak, video-editing & motion overlays, webdesign & AI-assisted prototyping.
-- Tools: Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Figma, Premiere Pro, After Effects, Next.js.
+- Disciplines: Merkidentiteit & logo-ontwerp, verpakkingen & dielines, editorial & magazine-opmaak, stadsfotografie & Lightroom-grading, video-editing & motion overlays, webdesign & AI-assisted prototyping.
+- Tools: Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Adobe Lightroom, Figma, Premiere Pro, After Effects, Next.js.

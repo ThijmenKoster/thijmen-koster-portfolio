@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "Merkidentiteit",
     "Packaging",
     "Editorial Design",
+    "Fotografie",
     "Webdesign",
   ],
   authors: [{ name: portfolioProfile.name, url: SITE_URL }],

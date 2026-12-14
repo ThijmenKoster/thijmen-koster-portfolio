@@ -5,7 +5,7 @@ import { portfolioProfile, projects } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "Over Thijmen Koster",
   description:
-    "Over Thijmen Koster — student Mediavormgeven in Nederland. Specialisaties: merkidentiteit, verpakkingen (dielines), editorial design, video-editing/motion en webdesign.",
+    "Over Thijmen Koster — student Mediavormgeven in Nederland. Specialisaties: merkidentiteit, verpakkingen (dielines), editorial design, stadsfotografie (Lightroom), video-editing/motion en webdesign.",
   alternates: {
     canonical: "/over",
   },
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Wat maak ik precies?",
-    a: "Ik volg de opleiding MBO Mediavormgeven en ontwerp merkidentiteiten, logo's, drukklare verpakkings-dielines (zoals BITE.), redactionele magazines (HYGGE), korte promovideo's met UI-overlays (MoveFit) en moderne websites (zoals MedHemScience).",
+    a: "Ik volg de opleiding MBO Mediavormgeven en ontwerp merkidentiteiten, logo's, drukklare verpakkings-dielines (zoals BITE.), redactionele magazines (HYGGE), fotoboeken met eigen locatiefotografie (Drachten in Beeld), korte promovideo's met UI-overlays (MoveFit) en moderne websites (zoals MedHemScience).",
   },
   {
     q: "Met welke tools en technieken werk ik?",
-    a: "Voor grafisch ontwerp en drukwerk gebruik ik Adobe Illustrator, InDesign, Photoshop en Figma. Voor video en motion werk ik in Premiere Pro en After Effects, en voor webprojecten bouw ik met Next.js, Tailwind CSS, Vercel en Cloudflare.",
+    a: "Voor grafisch ontwerp, drukwerk en fotografie gebruik ik Adobe Illustrator, InDesign, Photoshop, Lightroom en Figma. Voor video en motion werk ik in Premiere Pro en After Effects, en voor webprojecten bouw ik met Next.js, Tailwind CSS, Vercel en Cloudflare.",
   },
   {
     q: "Ben ik beschikbaar voor een stage of ontwerpopdracht?",
@@ -105,9 +105,9 @@ export default function OverPage() {
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-ink-muted">
             Of het nu gaat om een gevectoriseerd logo in Illustrator, een
             verpakkings-dieline voor een metalen schuifblikje, een redactioneel
-            magazine in InDesign, een strakke promovideo of een snelle website
-            met Next.js: ik let op de verhoudingen en details die een ontwerp
-            als één geheel laten voelen.
+            magazine of fotoboek in InDesign met eigen foto&apos;s uit Lightroom, een
+            strakke promovideo of een snelle website met Next.js: ik let op de
+            verhoudingen en details die een ontwerp als één geheel laten voelen.
           </p>
         </div>
 
