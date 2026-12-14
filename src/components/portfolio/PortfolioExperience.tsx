@@ -579,9 +579,26 @@ export function PortfolioExperience() {
                           aria-label={
                             videoPaused ? "Speel video af" : "Pauzeer video"
                           }
-                          className="absolute bottom-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[11px] font-semibold text-[#161815] shadow-md transition-transform hover:scale-105"
+                          className="absolute bottom-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#161815] shadow-md transition-transform hover:scale-105"
                         >
-                          {videoPaused ? "▶" : "II"}
+                          {videoPaused ? (
+                            <svg
+                              viewBox="0 0 12 14"
+                              className="ml-0.5 h-3.5 w-3.5 fill-current"
+                              aria-hidden="true"
+                            >
+                              <path d="M1 1.2v11.6L11 7 1 1.2z" />
+                            </svg>
+                          ) : (
+                            <svg
+                              viewBox="0 0 12 14"
+                              className="h-3.5 w-3.5 fill-current"
+                              aria-hidden="true"
+                            >
+                              <rect x="1.5" y="1" width="3" height="12" rx="0.5" />
+                              <rect x="7.5" y="1" width="3" height="12" rx="0.5" />
+                            </svg>
+                          )}
                         </button>
                       )}
                     </div>

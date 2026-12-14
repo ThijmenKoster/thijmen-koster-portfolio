@@ -44,18 +44,11 @@ export const metadata: Metadata = {
     siteName: `${portfolioProfile.name} — Portfolio`,
     title: `${portfolioProfile.name} — Mediavormgeven Portfolio`,
     description: portfolioProfile.bio,
-    images: [
-      {
-        url: "/projects/bite/poster-1.jpg",
-        alt: "Thijmen Koster — Mediavormgeven Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolioProfile.name} — Mediavormgeven Portfolio`,
     description: portfolioProfile.bio,
-    images: ["/projects/bite/poster-1.jpg"],
   },
 };
 
