@@ -20,16 +20,16 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "Wat maakt Thijmen Koster precies?",
-    a: "Thijmen Koster is student Mediavormgeven in Nederland en ontwerpt merkidentiteiten, logo's, verpakkings-dielines (zoals voor BITE.), redactionele magazines (HYGGE), korte promovideo's met UI-overlays (MoveFit) en moderne websites (MedHemScience).",
+    q: "Wat maak ik precies?",
+    a: "Ik volg de opleiding MBO Mediavormgeven en ontwerp merkidentiteiten, logo's, drukklare verpakkings-dielines (zoals BITE.), redactionele magazines (HYGGE), korte promovideo's met UI-overlays (MoveFit) en moderne websites (zoals MedHemScience).",
   },
   {
-    q: "Met welke programma's en technieken werkt Thijmen Koster?",
-    a: "Voor grafisch ontwerp en drukwerk werkt Thijmen met Adobe Illustrator, Adobe InDesign, Adobe Photoshop en Figma. Voor motion gebruikt hij Premiere Pro en After Effects, en voor webprojecten Next.js, Tailwind CSS en Cloudflare.",
+    q: "Met welke tools en technieken werk ik?",
+    a: "Voor grafisch ontwerp en drukwerk gebruik ik Adobe Illustrator, InDesign, Photoshop en Figma. Voor video en motion werk ik in Premiere Pro en After Effects, en voor webprojecten bouw ik met Next.js, Tailwind CSS, Vercel en Cloudflare.",
   },
   {
-    q: "Is Thijmen Koster beschikbaar voor een stage of ontwerpopdracht?",
-    a: "Ja, Thijmen is beschikbaar voor een stageplaats binnen Mediavormgeven/design en voor losse ontwerp- of webopdrachten. Contact opnemen kan direct via hallo@thijmenkoster.nl.",
+    q: "Ben ik beschikbaar voor een stage of ontwerpopdracht?",
+    a: "Ja — ik sta open voor een leerzame stageplaats bij een ontwerp- of mediabureau en voor losse ontwerp- of webopdrachten. Mailen kan direct via hallo@thijmenkoster.nl.",
   },
 ];
 
@@ -88,25 +88,26 @@ export default function OverPage() {
         </Link>
       </div>
 
-      <header className="grid grid-cols-1 gap-12 border-b border-line pb-20 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-12 border-b border-line pb-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-[12px] uppercase tracking-[0.14em] text-ink-muted">
             Over mij
           </p>
           <h1 className="mt-4 text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-ink sm:text-6xl">
-            Thijmen Koster — student Mediavormgeven in Nederland.
+            Rustige vormgeving die werkt op print, verpakking en scherm.
           </h1>
           <p className="mt-8 max-w-2xl text-[18px] leading-[1.6] text-ink/90">
-            {portfolioProfile.bio}
+            Ik ben Thijmen Koster, student MBO Mediavormgeven in Nederland. Ik
+            werk het liefst aan projecten waarin strategie, typografie en
+            uitvoering samenkomen — van eerste potloodschets tot drukklaar
+            bestand of live website.
           </p>
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-ink-muted">
-            Mijn werk richt zich op het vertalen van een inhoudelijk verhaal
-            naar rustige, doordachte vormgeving. Of het nu gaat om een
-            handgetekend en gevectoriseerd logo in Adobe Illustrator, een
-            drukklare verpakkings-dieline, redactionele magazine-spreads in
-            InDesign, een strakke promovideo of een snelle website met Next.js
-            en moderne AI-workflows: ik zorg dat elk detail klopt en als één
-            geheel overkomt.
+            Of het nu gaat om een gevectoriseerd logo in Illustrator, een
+            verpakkings-dieline voor een metalen schuifblikje, een redactioneel
+            magazine in InDesign, een strakke promovideo of een snelle website
+            met Next.js: ik let op de verhoudingen en details die een ontwerp
+            als één geheel laten voelen.
           </p>
         </div>
 
@@ -145,7 +146,7 @@ export default function OverPage() {
             </dd>
           </div>
         </dl>
-      </header>
+      </section>
 
       {/* Disciplines, Tools & Opleiding */}
       <section className="grid grid-cols-1 gap-16 border-b border-line py-20 lg:grid-cols-12">
@@ -209,7 +210,7 @@ export default function OverPage() {
                   {project.title}
                 </span>
                 <span className="text-[13px] text-ink-muted">
-                  {project.category} · {project.year} →
+                  {project.projectType} · {project.category} · {project.year} →
                 </span>
               </Link>
             ))}

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --surface: #f5f5f4;
-  --ink: #0e0e0e;
-  --ink-muted: #666666;
-  --line: #e6e6e6;
+  --bg: #eeede6;
+  --surface: #dfddd3;
+  --ink: #161815;
+  --ink-muted: #6a6a62;
+  --line: rgba(22, 24, 21, 0.15);
 }
 
 @theme inline {

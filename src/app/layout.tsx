@@ -11,9 +11,19 @@ const schibsted = Schibsted_Grotesk({
 });
 
 const SITE_URL = "https://thijmenkoster.nl";
+const IS_PREVIEW = process.env.NEXT_PUBLIC_IS_PREVIEW === "true";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(IS_PREVIEW
+    ? {
+        robots: {
+          index: false,
+          follow: false,
+          nocache: true,
+        },
+      }
+    : {}),
   title: {
     default: `${portfolioProfile.name} — Mediavormgeven Portfolio`,
     template: `%s — ${portfolioProfile.name}`,

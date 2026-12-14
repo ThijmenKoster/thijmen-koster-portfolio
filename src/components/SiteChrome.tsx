@@ -2,56 +2,137 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { portfolioProfile } from "@/data/portfolio";
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   if (isHome) {
     return <>{children}</>;
   }
 
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioProfile.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      window.location.href = `mailto:${portfolioProfile.email}`;
+    }
+  };
+
   return (
-    <>
-      <header className="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 md:px-14">
+    <div className="flex min-h-screen flex-col bg-bg text-ink">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between px-6 md:px-12">
           <Link
             href="/"
-            className="text-[15px] font-medium tracking-[-0.015em] text-ink transition-opacity hover:opacity-60"
+            className="text-[15px] font-semibold uppercase tracking-[0.06em] text-ink transition-opacity hover:opacity-65"
           >
             {portfolioProfile.name}
           </Link>
 
           <nav
             aria-label="Hoofdnavigatie"
-            className="flex items-center gap-7 text-[14px] text-ink-muted md:gap-10"
+            className="hidden items-center gap-8 text-[14px] text-ink-muted md:flex"
           >
             <Link href="/#werk" className="transition-colors hover:text-ink">
               Werk
             </Link>
-            <Link href="/over" className="transition-colors hover:text-ink">
-              Over
-            </Link>
             <Link
-              href="/#contact"
+              href="/#disciplines"
               className="transition-colors hover:text-ink"
             >
+              Disciplines
+            </Link>
+            <Link href="/#aanpak" className="transition-colors hover:text-ink">
+              Aanpak
+            </Link>
+            <Link
+              href="/over"
+              className={`transition-colors hover:text-ink ${
+                pathname === "/over" ? "font-medium text-ink" : ""
+              }`}
+            >
+              Over
+            </Link>
+            <Link href="/#contact" className="transition-colors hover:text-ink">
               Contact
             </Link>
           </nav>
+
+          <div className="flex items-center gap-4">
+            <Link
+              href="/#werk"
+              className="text-[13px] font-medium text-ink-muted md:hidden"
+            >
+              Werk
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="group inline-flex cursor-pointer items-center gap-3 border border-ink/30 py-1.5 pl-4 pr-1.5 text-[13px] font-medium text-ink transition-colors hover:border-ink"
+            >
+              <span>{copiedEmail ? "Mail gekopieerd ✓" : "Mail mij"}</span>
+              <span className="inline-flex h-7 w-7 items-center justify-center bg-ink text-[13px] text-bg transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
       <div className="flex-1">{children}</div>
 
-      <footer className="mt-24 border-t border-line">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-6 py-8 text-[13px] text-ink-muted sm:flex-row sm:items-center sm:justify-between md:px-14">
-          <p>© 2026 {portfolioProfile.name}</p>
-          <p>{portfolioProfile.role}</p>
+      <footer className="mt-20 border-t border-line pb-12 pt-20 md:pt-28">
+        <div className="mx-auto max-w-[1380px] px-6 md:px-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-current" />
+                Contact
+              </p>
+              <h2 className="text-3xl font-medium leading-[1.06] tracking-[-0.035em] sm:text-5xl">
+                Stage, opdracht of gewoon kennismaken?
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 lg:col-span-4 lg:justify-end">
+              <a
+                href={`mailto:${portfolioProfile.email}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCopyEmail();
+                }}
+                className="group inline-flex items-center gap-3 bg-ink py-3 pl-5 pr-3 text-[14px] font-medium text-bg"
+              >
+                <span>
+                  {copiedEmail
+                    ? "E-mail gekopieerd ✓"
+                    : portfolioProfile.email}
+                </span>
+                <span className="inline-flex h-7 w-7 items-center justify-center bg-bg text-ink">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-line pt-8">
+            <p className="select-none whitespace-nowrap text-center text-[10.4vw] font-semibold uppercase leading-[0.88] tracking-[-0.055em] lg:text-[148px]">
+              THIJMEN KOSTER
+            </p>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-[12px] uppercase tracking-[0.1em] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+            <span>© 2026 {portfolioProfile.name} — Mediavormgeven</span>
+            <span>thijmenkoster.nl · Nederland</span>
+          </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

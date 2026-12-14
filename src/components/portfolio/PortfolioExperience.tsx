@@ -21,6 +21,7 @@ const DISCIPLINE_INDEX = [
       "Van eerste handgetekende schets tot strak gevectoriseerd beeldmerk, kleurcodes en complete huisstijl die op elk middel klopt.",
     imageSrc: "/projects/pegasus/logo-presentatie-1.jpg",
     projectSlug: "the-flying-pegasus",
+    mat: "light" as const,
   },
   {
     id: "02",
@@ -29,6 +30,7 @@ const DISCIPLINE_INDEX = [
       "Drukklare platte werktekeningen (dielines), materiaalkeuzes en realistische mockups — zoals het matzwarte schuifblikje van BITE.",
     imageSrc: "/projects/bite/dieline-1.jpg",
     projectSlug: "bite-chew-on-it",
+    mat: "light" as const,
   },
   {
     id: "03",
@@ -37,6 +39,7 @@ const DISCIPLINE_INDEX = [
       "Magazines, menukaarten en publicaties met doordachte marges, typografisch ritme en balans tussen witruimte en fotografie.",
     imageSrc: "/projects/hygge/page-02.jpg",
     projectSlug: "hygge-wintereditie",
+    mat: "light" as const,
   },
   {
     id: "04",
@@ -45,6 +48,7 @@ const DISCIPLINE_INDEX = [
       "Korte, ritmische promovideo's met donkere color grading en strakke UI-data-overlays in beeld.",
     imageSrc: "/projects/movefit/poster.jpg",
     projectSlug: "movefit-promo",
+    mat: "dark" as const,
   },
   {
     id: "05",
@@ -53,6 +57,7 @@ const DISCIPLINE_INDEX = [
       "Snelle, moderne websites van ontwerp tot live lancering — gecombineerd met slimme AI-tools om tempo en kwaliteit te verbinden.",
     imageSrc: "/projects/medhemscience/cover.jpg",
     projectSlug: "medhemscience",
+    mat: "web" as const,
   },
 ];
 
@@ -138,8 +143,8 @@ export function PortfolioExperience() {
       if (manifestoRef.current) {
         const rect = manifestoRef.current.getBoundingClientRect();
         const vh = window.innerHeight;
-        const progress = (vh * 0.85 - rect.top) / (rect.height + vh * 0.25);
-        setLitRatio(Math.max(0.12, Math.min(1, progress)));
+        const progress = (vh * 0.92 - rect.top) / (rect.height * 0.85);
+        setLitRatio(Math.max(0.25, Math.min(1, progress)));
       }
     };
 
@@ -199,13 +204,16 @@ export function PortfolioExperience() {
     activeProjectIndex !== null ? projects[activeProjectIndex] : null;
 
   const lightBg = darkMode
-    ? "bg-[#161815] text-[#EEEDE6]"
+    ? "bg-[#121411] text-[#EEEDE6]"
     : "bg-[#EEEDE6] text-[#161815]";
-  const lightMuted = darkMode ? "text-[#EEEDE6]/60" : "text-[#6A6A62]";
-  const lightRule = darkMode ? "border-[#EEEDE6]/15" : "border-[#161815]/15";
+  const lightMuted = darkMode ? "text-[#EEEDE6]/65" : "text-[#6A6A62]";
+  const lightRule = darkMode ? "border-[#EEEDE6]/14" : "border-[#161815]/15";
   const stoneBg = darkMode
     ? "bg-[#1E211C] text-[#EEEDE6]"
     : "bg-[#DFDDD3] text-[#161815]";
+  const darkBandBg = darkMode
+    ? "border-y border-[#EEEDE6]/12 bg-[#191C18] text-[#EEEDE6]"
+    : "bg-[#161815] text-[#EEEDE6]";
 
   const currentDiscipline = DISCIPLINE_INDEX[activeDiscipline];
   const litCount = Math.round(litRatio * MANIFESTO_WORDS.length);
@@ -215,7 +223,7 @@ export function PortfolioExperience() {
       {/* Smart Sticky Header */}
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-transform duration-300 ${lightRule} ${
-          darkMode ? "bg-[#161815]/90" : "bg-[#EEEDE6]/90"
+          darkMode ? "bg-[#121411]/92" : "bg-[#EEEDE6]/92"
         } ${headerVisible ? "translate-y-0" : "-translate-y-full"}`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between px-6 md:px-12">
@@ -262,13 +270,25 @@ export function PortfolioExperience() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a
               href="/over"
               className={`text-[13px] font-medium md:hidden ${lightMuted}`}
             >
               Over
             </a>
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              aria-label="Wissel licht en donker thema"
+              className={`hidden cursor-pointer border px-3 py-2 text-[12px] font-medium transition-colors sm:inline-flex ${
+                darkMode
+                  ? "border-[#EEEDE6]/25 text-[#EEEDE6]/80 hover:border-[#EEEDE6] hover:text-[#EEEDE6]"
+                  : "border-[#161815]/20 text-[#6A6A62] hover:border-[#161815] hover:text-[#161815]"
+              }`}
+            >
+              {darkMode ? "Licht" : "Donker"}
+            </button>
             <button
               type="button"
               onClick={handleCopyEmail}
@@ -306,7 +326,7 @@ export function PortfolioExperience() {
                   Mediavormgeven Portfolio — 2025 / 2026
                 </p>
 
-                <h1 className="text-[2.5rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-6xl lg:text-[4.75rem]">
+                <h1 className="text-[2.5rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-6xl lg:text-[3.75rem] xl:text-[4.75rem]">
                   <span className="block">Ik ontwerp</span>
                   <span className="block">
                     <button
@@ -442,7 +462,7 @@ export function PortfolioExperience() {
         {/* DARK MANIFESTO BAND */}
         <section
           ref={manifestoRef}
-          className="bg-[#161815] py-24 text-[#EEEDE6] md:py-36"
+          className={`py-24 md:py-36 ${darkBandBg}`}
         >
           <div className="mx-auto max-w-[1380px] px-6 md:px-12">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -460,7 +480,7 @@ export function PortfolioExperience() {
                       key={`${word}-${idx}`}
                       className="inline-block transition-opacity duration-300"
                       style={{
-                        opacity: idx < litCount ? 1 : 0.24,
+                        opacity: idx < litCount ? 1 : 0.35,
                         marginRight: "0.28em",
                       }}
                     >
@@ -567,7 +587,15 @@ export function PortfolioExperience() {
                             alt={project.title}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                            className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                              project.slug === "hygge-wintereditie"
+                                ? "object-top"
+                                : project.slug === "bite-chew-on-it"
+                                  ? "object-[center_36%]"
+                                  : project.slug === "medhemscience"
+                                    ? "object-left-top scale-[1.03] group-hover:scale-[1.05]"
+                                    : "object-center"
+                            }`}
                           />
                         )}
                       </a>
@@ -619,7 +647,7 @@ export function PortfolioExperience() {
                           {String(projects.length).padStart(2, "0")}
                         </span>
                         <span className={`text-[12px] ${lightMuted}`}>
-                          {project.year}
+                          {project.projectType} · {project.year}
                         </span>
                       </div>
 
@@ -728,7 +756,11 @@ export function PortfolioExperience() {
                   onClick={(e) =>
                     handleSlugLinkClick(e, currentDiscipline.projectSlug)
                   }
-                  className="group block overflow-hidden bg-[#161815]"
+                  className={`group block overflow-hidden border ${
+                    currentDiscipline.mat === "light"
+                      ? "border-[#161815]/12 bg-[#F6F5F0]"
+                      : "border-[#161815]/12 bg-[#161815]"
+                  }`}
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -736,7 +768,13 @@ export function PortfolioExperience() {
                       src={currentDiscipline.imageSrc}
                       alt={currentDiscipline.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className={
+                        currentDiscipline.mat === "light"
+                          ? "h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-[1.02]"
+                          : currentDiscipline.mat === "web"
+                            ? "h-full w-full scale-[1.03] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.05]"
+                            : "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      }
                     />
                   </div>
                 </a>
@@ -762,7 +800,7 @@ export function PortfolioExperience() {
         {/* PROCESS / AANPAK BAND */}
         <section
           id="aanpak"
-          className="bg-[#161815] py-24 text-[#EEEDE6] md:py-36"
+          className={`py-24 md:py-36 ${darkBandBg}`}
         >
           <div className="mx-auto max-w-[1380px] px-6 md:px-12">
             <div className="max-w-2xl">
@@ -845,7 +883,7 @@ export function PortfolioExperience() {
           </div>
 
           <div className={`mt-20 border-t pt-10 ${lightRule}`}>
-            <p className="select-none text-center text-[11.5vw] font-semibold leading-[0.88] tracking-[-0.055em] uppercase lg:text-[148px]">
+            <p className="select-none whitespace-nowrap text-center text-[10.4vw] font-semibold leading-[0.88] tracking-[-0.055em] uppercase lg:text-[148px]">
               THIJMEN KOSTER
             </p>
           </div>

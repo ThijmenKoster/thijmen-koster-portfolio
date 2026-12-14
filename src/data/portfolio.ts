@@ -1,4 +1,5 @@
 export type ProjectCategory = "Identiteit" | "Print" | "Digitaal" | "Motion";
+export type ProjectOrigin = "Schoolproject" | "Klantproject";
 
 export interface ProjectPlate {
   caption: string;
@@ -16,6 +17,7 @@ export interface Project {
   subtitle: string;
   year: string;
   category: ProjectCategory;
+  projectType: ProjectOrigin;
   course: string;
   role: string;
   tools: string[];
@@ -59,7 +61,7 @@ export const portfolioProfile = {
     {
       period: "2025 — 2026",
       title: "Projecten & opdrachten",
-      detail: "BITE. (Chew on It), The flying Pegasus, HYGGE magazine en MedHemScience.",
+      detail: "BITE. (Chew on It), The flying Pegasus, HYGGE magazine, MedHemScience en MoveFit Promo.",
     },
   ],
   socials: [
@@ -75,6 +77,7 @@ export const projects: Project[] = [
     subtitle: "Merkidentiteit, verpakkings-dieline en campagne voor een kauwgommerk",
     year: "2025",
     category: "Identiteit",
+    projectType: "Schoolproject",
     course: "Chew on It (Week 1–8)",
     role: "Onderzoek, identiteit, packaging & campagne",
     tools: ["Illustrator", "InDesign", "Photoshop"],
@@ -142,6 +145,7 @@ export const projects: Project[] = [
     subtitle: "Huisstijl, menukaart en bedrijfskleding voor een boutique hotel & wellness",
     year: "2026",
     category: "Identiteit",
+    projectType: "Schoolproject",
     course: "Skills Opdracht — Vectorisatie & Huisstijl",
     role: "Logo-ontwerp, vectorisatie, drukwerk & mockups",
     tools: ["Illustrator", "InDesign", "Photoshop"],
@@ -191,6 +195,7 @@ export const projects: Project[] = [
     subtitle: "Redactioneel lifestylemagazine in InDesign",
     year: "2026",
     category: "Print",
+    projectType: "Schoolproject",
     course: "Editorial & Magazine Design",
     role: "Vormgeving (met Dennis Knapper)",
     tools: ["InDesign", "Photoshop"],
@@ -228,6 +233,7 @@ export const projects: Project[] = [
     subtitle: "Website voor een medisch technologiebedrijf in Emmen",
     year: "2026",
     category: "Digitaal",
+    projectType: "Klantproject",
     course: "Webdesign & AI-assisted build",
     role: "Art direction, webdesign & AI-assisted development",
     tools: ["Next.js", "Tailwind CSS", "AI-workflow", "Vercel"],
@@ -254,6 +260,7 @@ export const projects: Project[] = [
     subtitle: "Korte promovideo met UI-data-overlays en strakke montage",
     year: "2026",
     category: "Motion",
+    projectType: "Schoolproject",
     course: "Video & Motion Design",
     role: "Montage, color grading & UI-motion overlays",
     tools: ["Premiere Pro", "After Effects"],

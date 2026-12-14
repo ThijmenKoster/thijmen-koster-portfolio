@@ -94,7 +94,7 @@ export default async function ProjectDetailPage({
       </div>
 
       {/* Editorial Project Intro */}
-      <header className="grid grid-cols-1 gap-12 pb-20 lg:grid-cols-12 lg:gap-16">
+      <section className="grid grid-cols-1 gap-12 pb-20 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <h1 className="text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-ink sm:text-6xl">
             {project.title}
@@ -125,6 +125,10 @@ export default async function ProjectDetailPage({
 
         <dl className="grid grid-cols-2 gap-x-8 gap-y-6 self-start border-t border-line pt-6 text-[14px] lg:col-span-4 lg:col-start-9 lg:border-t-0 lg:pt-2">
           <div>
+            <dt className="text-[13px] text-ink-muted">Type</dt>
+            <dd className="mt-1 text-ink">{project.projectType}</dd>
+          </div>
+          <div>
             <dt className="text-[13px] text-ink-muted">Categorie</dt>
             <dd className="mt-1 text-ink">{project.category}</dd>
           </div>
@@ -132,7 +136,7 @@ export default async function ProjectDetailPage({
             <dt className="text-[13px] text-ink-muted">Jaar</dt>
             <dd className="mt-1 text-ink">{project.year}</dd>
           </div>
-          <div className="col-span-2">
+          <div>
             <dt className="text-[13px] text-ink-muted">Opdracht</dt>
             <dd className="mt-1 text-ink">{project.course}</dd>
           </div>
@@ -145,7 +149,7 @@ export default async function ProjectDetailPage({
             <dd className="mt-1 text-ink">{project.tools.join(" · ")}</dd>
           </div>
         </dl>
-      </header>
+      </section>
 
       {/* Curated Visual Sequence — no duplicate cover, natural pacing */}
       <section className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-24">

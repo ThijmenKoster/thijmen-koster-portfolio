@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { Project } from "@/data/portfolio";
 
 interface CaseStudySheetProps {
@@ -18,6 +18,13 @@ export function CaseStudySheet({
   onClose,
   onNext,
 }: CaseStudySheetProps) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!project) return;
+    sheetRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [project]);
+
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -47,12 +54,12 @@ export function CaseStudySheet({
         onClick={onClose}
         className="relative hidden flex-1 cursor-pointer flex-col justify-between p-10 text-[#EEEDE6] lg:flex"
       >
-        <div className="flex items-center justify-between text-[12px] uppercase tracking-[0.12em] text-[#EEEDE6]/60">
-          <span>
+        <div className="flex items-center justify-between gap-6 text-[12px] uppercase tracking-[0.12em] text-[#EEEDE6]/60">
+          <span className="shrink-0 whitespace-nowrap">
             Case {String(projectIndex + 1).padStart(2, "0")} /{" "}
             {String(totalProjects).padStart(2, "0")}
           </span>
-          <span>Klik naast het blad of druk Esc om te sluiten</span>
+          <span className="text-right">Klik naast het blad of druk Esc</span>
         </div>
 
         <div className="my-auto flex items-center justify-center px-6">
@@ -92,10 +99,13 @@ export function CaseStudySheet({
       </div>
 
       {/* Right Editorial Paper Sheet */}
-      <div className="sheet-in relative flex h-full w-full flex-col overflow-y-auto bg-[#FFFFFF] text-[#161815] shadow-2xl lg:mt-4 lg:h-[calc(100%-1rem)] lg:w-[58%] lg:max-w-[820px] lg:rounded-tl-[36px]">
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5E4DC] bg-[#FFFFFF]/95 px-6 py-5 backdrop-blur-md md:px-12">
+      <div
+        ref={sheetRef}
+        className="sheet-in relative flex h-full w-full flex-col overflow-y-auto bg-[#F7F6F2] text-[#161815] shadow-2xl lg:mt-4 lg:h-[calc(100%-1rem)] lg:w-[58%] lg:max-w-[820px] lg:rounded-tl-[36px]"
+      >
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#161815]/12 bg-[#F7F6F2]/95 px-6 py-5 backdrop-blur-md md:px-12">
           <span className="text-[12px] uppercase tracking-[0.12em] text-[#6A6A62]">
-            {project.category} · {project.year}
+            {project.projectType} · {project.category} · {project.year}
           </span>
           <button
             type="button"
@@ -162,47 +172,55 @@ export function CaseStudySheet({
           )}
 
           <div className="mt-12 space-y-10">
-            {project.plates.map((plate) => (
-              <figure
-                key={plate.videoSrc ?? plate.imageSrc}
-                className="space-y-3"
-              >
-                <div className="overflow-hidden bg-[#F2F1EC]">
-                  {plate.videoSrc ? (
-                    <video
-                      src={plate.videoSrc}
-                      poster={plate.imageSrc}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="aspect-video w-full object-cover"
-                    >
-                      <track
-                        kind="captions"
-                        src="/projects/movefit/captions.vtt"
-                        srcLang="nl"
-                        label="Nederlands"
+            {project.plates.map((plate) => {
+              const isDuplicateHeroOnDesktop =
+                !plate.videoSrc &&
+                plate.imageSrc === project.imageSrc &&
+                project.plates.length > 1;
+              return (
+                <figure
+                  key={plate.videoSrc ?? plate.imageSrc}
+                  className={`space-y-3 ${
+                    isDuplicateHeroOnDesktop ? "lg:hidden" : ""
+                  }`}
+                >
+                  <div className="overflow-hidden border border-[#161815]/10 bg-[#ECEAE2]">
+                    {plate.videoSrc ? (
+                      <video
+                        src={plate.videoSrc}
+                        poster={plate.imageSrc}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="aspect-video w-full object-cover"
+                      >
+                        <track
+                          kind="captions"
+                          src="/projects/movefit/captions.vtt"
+                          srcLang="nl"
+                          label="Nederlands"
+                        />
+                      </video>
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={plate.imageSrc}
+                        alt={plate.caption}
+                        loading="lazy"
+                        className={
+                          plate.fit === "contain"
+                            ? "w-full object-contain p-4 sm:p-8"
+                            : "w-full object-cover"
+                        }
                       />
-                    </video>
-                  ) : (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={plate.imageSrc}
-                      alt={plate.caption}
-                      loading="lazy"
-                      className={
-                        plate.fit === "contain"
-                          ? "w-full object-contain p-4 sm:p-8"
-                          : "w-full object-cover"
-                      }
-                    />
-                  )}
-                </div>
-                <figcaption className="text-[13px] text-[#6A6A62]">
-                  {plate.caption}
-                </figcaption>
-              </figure>
-            ))}
+                    )}
+                  </div>
+                  <figcaption className="text-[13px] text-[#6A6A62]">
+                    {plate.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
 
           <div className="mt-16 flex items-center justify-between border-t border-[#E5E4DC] pt-8">
