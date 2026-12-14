@@ -6,10 +6,10 @@ import { portfolioProfile, projects, type Project } from "@/data/portfolio";
 import { CaseStudySheet } from "./CaseStudySheet";
 
 const CYCLING_DISCIPLINES = [
-  "merkidentiteit",
+  "identiteiten",
   "verpakkingen",
   "magazines",
-  "motion",
+  "video-edits",
   "websites",
 ];
 
@@ -82,6 +82,7 @@ const MANIFESTO_WORDS =
 export function PortfolioExperience() {
   const [darkMode, setDarkMode] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
+  const [showDock, setShowDock] = useState(false);
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [videoPaused, setVideoPaused] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
@@ -124,6 +125,7 @@ export function PortfolioExperience() {
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      setShowDock(currentY > 260);
       if (currentY < 80) {
         setHeaderVisible(true);
       } else if (currentY > lastScrollY.current + 6) {
@@ -260,26 +262,34 @@ export function PortfolioExperience() {
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className={`group inline-flex cursor-pointer items-center gap-3 border py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-colors ${
-              darkMode
-                ? "border-[#EEEDE6]/30 text-[#EEEDE6] hover:border-[#EEEDE6]"
-                : "border-[#161815]/30 text-[#161815] hover:border-[#161815]"
-            }`}
-          >
-            <span>{copiedEmail ? "Mail gekopieerd ✓" : "Mail mij"}</span>
-            <span
-              className={`inline-flex h-7 w-7 items-center justify-center text-[13px] transition-transform group-hover:translate-x-0.5 ${
+          <div className="flex items-center gap-4">
+            <a
+              href="/over"
+              className={`text-[13px] font-medium md:hidden ${lightMuted}`}
+            >
+              Over
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className={`group inline-flex cursor-pointer items-center gap-3 border py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-colors ${
                 darkMode
-                  ? "bg-[#EEEDE6] text-[#161815]"
-                  : "bg-[#161815] text-[#EEEDE6]"
+                  ? "border-[#EEEDE6]/30 text-[#EEEDE6] hover:border-[#EEEDE6]"
+                  : "border-[#161815]/30 text-[#161815] hover:border-[#161815]"
               }`}
             >
-              →
-            </span>
-          </button>
+              <span>{copiedEmail ? "Mail gekopieerd ✓" : "Mail mij"}</span>
+              <span
+                className={`inline-flex h-7 w-7 items-center justify-center text-[13px] transition-transform group-hover:translate-x-0.5 ${
+                  darkMode
+                    ? "bg-[#EEEDE6] text-[#161815]"
+                    : "bg-[#161815] text-[#EEEDE6]"
+                }`}
+              >
+                →
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -296,28 +306,29 @@ export function PortfolioExperience() {
                   Mediavormgeven Portfolio — 2025 / 2026
                 </p>
 
-                <h1 className="text-[2.75rem] font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.85rem]">
-                  Ik ontwerp{" "}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setWordIndex(
-                        (prev) => (prev + 1) % CYCLING_DISCIPLINES.length
-                      )
-                    }
-                    title="Klik om te wisselen"
-                    className={`inline-block cursor-pointer border-b-2 pb-0.5 text-left transition-opacity hover:opacity-75 ${
-                      darkMode
-                        ? "border-[#EEEDE6]/40 text-[#EEEDE6]/65"
-                        : "border-[#161815]/30 text-[#6A6A62]"
-                    }`}
-                  >
-                    <span key={wordIndex} className="word-cycle inline-block">
-                      {CYCLING_DISCIPLINES[wordIndex]}
-                    </span>
-                  </button>
-                  <br />
-                  die kloppen tot in detail.
+                <h1 className="text-[2.5rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-6xl lg:text-[4.75rem]">
+                  <span className="block">Ik ontwerp</span>
+                  <span className="block">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setWordIndex(
+                          (prev) => (prev + 1) % CYCLING_DISCIPLINES.length
+                        )
+                      }
+                      title="Klik om te wisselen"
+                      className={`inline-block cursor-pointer text-left underline decoration-[2px] underline-offset-[0.14em] [text-decoration-skip-ink:auto] transition-opacity hover:opacity-75 ${
+                        darkMode
+                          ? "text-[#EEEDE6]/65 decoration-[#EEEDE6]/35"
+                          : "text-[#6A6A62] decoration-[#161815]/25"
+                      }`}
+                    >
+                      <span key={wordIndex} className="word-cycle inline-block">
+                        {CYCLING_DISCIPLINES[wordIndex]}
+                      </span>
+                    </button>
+                  </span>
+                  <span className="block">die kloppen tot in detail.</span>
                 </h1>
               </div>
 
@@ -359,9 +370,26 @@ export function PortfolioExperience() {
               aria-label={
                 marqueePaused ? "Speel overzicht af" : "Pauzeer overzicht"
               }
-              className="absolute left-1/2 top-0 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[12px] font-semibold text-[#161815] shadow-md transition-transform hover:scale-105"
+              className="absolute left-1/2 top-0 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#161815] shadow-md transition-transform hover:scale-105"
             >
-              {marqueePaused ? "▶" : "II"}
+              {marqueePaused ? (
+                <svg
+                  viewBox="0 0 12 14"
+                  className="ml-0.5 h-3.5 w-3.5 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M1 1.2v11.6L11 7 1 1.2z" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 12 14"
+                  className="h-3.5 w-3.5 fill-current"
+                  aria-hidden="true"
+                >
+                  <rect x="1.5" y="1" width="3" height="12" rx="0.5" />
+                  <rect x="7.5" y="1" width="3" height="12" rx="0.5" />
+                </svg>
+              )}
             </button>
 
             <div className="overflow-hidden py-8 md:py-10">
@@ -372,6 +400,12 @@ export function PortfolioExperience() {
               >
                 {[...projects, ...projects].map((project, i) => {
                   const isDuplicate = i >= projects.length;
+                  const objectPos =
+                    project.slug === "bite-chew-on-it"
+                      ? "object-[center_36%]"
+                      : project.slug === "hygge-wintereditie"
+                        ? "object-[center_22%]"
+                        : "object-center";
                   return (
                     <a
                       key={`${project.slug}-${i}`}
@@ -379,7 +413,7 @@ export function PortfolioExperience() {
                       aria-hidden={isDuplicate || undefined}
                       tabIndex={isDuplicate ? -1 : undefined}
                       onClick={(e) => handleSlugLinkClick(e, project.slug)}
-                      className="group relative h-[260px] w-[340px] shrink-0 overflow-hidden bg-[#161815] text-left sm:h-[320px] sm:w-[440px]"
+                      className="group relative h-[220px] w-[270px] shrink-0 overflow-hidden bg-[#161815] text-left sm:h-[300px] sm:w-[420px]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -387,7 +421,7 @@ export function PortfolioExperience() {
                         alt={isDuplicate ? "" : project.title}
                         loading={i < 3 ? "eager" : "lazy"}
                         fetchPriority={i === 0 ? "high" : "auto"}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        className={`h-full w-full object-cover ${objectPos} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                       />
                       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-5 pb-4 pt-10 text-[#FFFFFF]">
                         <span className="text-[15px] font-medium">
@@ -808,8 +842,14 @@ export function PortfolioExperience() {
         </div>
       </footer>
 
-      {/* Floating Bottom Utility Dock */}
-      <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
+      {/* Floating Bottom Utility Dock — reveals smoothly after scrolling past hero */}
+      <div
+        className={`fixed bottom-5 left-1/2 z-40 -translate-x-1/2 transition-all duration-300 ${
+          showDock
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-6 opacity-0"
+        }`}
+      >
         <div
           className={`flex items-center gap-1 rounded-full border p-1.5 shadow-lg backdrop-blur-md ${
             darkMode
@@ -819,19 +859,19 @@ export function PortfolioExperience() {
         >
           <a
             href="#werk"
-            className="rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
+            className="rounded-full px-3 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
           >
             Werk
           </a>
           <a
-            href="#disciplines"
-            className="rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
+            href="/over"
+            className="rounded-full px-3 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
           >
-            Disciplines
+            Over
           </a>
           <a
             href="#contact"
-            className="rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
+            className="rounded-full px-3 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-65"
           >
             Contact
           </a>
