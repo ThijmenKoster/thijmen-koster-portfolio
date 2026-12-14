@@ -94,7 +94,7 @@ export function ProjectArtwork({
         decoding={priority ? "sync" : "async"}
         className={
           fit === "contain"
-            ? "h-full w-full object-contain p-5 sm:p-10 md:p-14"
+            ? "h-full w-full object-contain p-3 sm:p-6 md:p-8"
             : "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         }
       />

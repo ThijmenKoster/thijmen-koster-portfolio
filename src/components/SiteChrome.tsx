@@ -25,7 +25,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-ink">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-bg text-ink">
       <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between px-6 md:px-12">
           <Link
@@ -121,8 +121,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-16 border-t border-line pt-8">
-            <p className="select-none whitespace-nowrap text-center text-[10.4vw] font-semibold uppercase leading-[0.88] tracking-[-0.055em] lg:text-[148px]">
+          <div className="mt-16 overflow-hidden border-t border-line pt-8">
+            <p className="select-none whitespace-nowrap text-center text-[clamp(1.85rem,8.3vw,132px)] font-semibold uppercase leading-[0.88] tracking-[-0.055em]">
               THIJMEN KOSTER
             </p>
           </div>

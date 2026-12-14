@@ -229,7 +229,9 @@ export function PortfolioExperience() {
   const litCount = Math.round(litRatio * MANIFESTO_WORDS.length);
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${lightBg}`}>
+    <div
+      className={`min-h-screen overflow-x-clip transition-colors duration-300 ${lightBg}`}
+    >
       {/* Smart Sticky Header */}
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-transform duration-300 ${lightRule} ${
@@ -280,7 +282,7 @@ export function PortfolioExperience() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <a
               href="/over"
               className={`text-[13px] font-medium md:hidden ${lightMuted}`}
@@ -291,7 +293,7 @@ export function PortfolioExperience() {
               type="button"
               onClick={() => setDarkMode((d) => !d)}
               aria-label="Wissel licht en donker thema"
-              className={`hidden cursor-pointer border px-3 py-2 text-[12px] font-medium transition-colors sm:inline-flex ${
+              className={`inline-flex cursor-pointer border px-2.5 py-1.5 text-[12px] font-medium transition-colors sm:px-3 sm:py-2 ${
                 darkMode
                   ? "border-[#EEEDE6]/25 text-[#EEEDE6]/80 hover:border-[#EEEDE6] hover:text-[#EEEDE6]"
                   : "border-[#161815]/20 text-[#6A6A62] hover:border-[#161815] hover:text-[#161815]"
@@ -400,7 +402,11 @@ export function PortfolioExperience() {
               aria-label={
                 marqueePaused ? "Speel overzicht af" : "Pauzeer overzicht"
               }
-              className="absolute left-1/2 top-0 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#161815] shadow-md transition-transform hover:scale-105"
+              className={`absolute left-1/2 top-0 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full shadow-md transition-transform hover:scale-105 ${
+                darkMode
+                  ? "border border-[#EEEDE6]/20 bg-[#232621] text-[#EEEDE6]"
+                  : "bg-[#FFFFFF] text-[#161815]"
+              }`}
             >
               {marqueePaused ? (
                 <svg
@@ -715,7 +721,7 @@ export function PortfolioExperience() {
         </section>
 
         {/* INTERACTIVE DISCIPLINES INDEX */}
-        <section id="disciplines" className={`py-24 md:py-36 ${stoneBg}`}>
+        <section id="disciplines" className={`py-20 md:py-28 ${stoneBg}`}>
           <div className="mx-auto max-w-[1380px] px-6 md:px-12">
             <p
               className={`mb-10 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] ${lightMuted}`}
@@ -724,7 +730,7 @@ export function PortfolioExperience() {
               Wat ik maak
             </p>
 
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
               <div className={`divide-y border-y lg:col-span-6 ${lightRule}`}>
                 {DISCIPLINE_INDEX.map((item, idx) => {
                   const isActive = idx === activeDiscipline;
@@ -734,7 +740,7 @@ export function PortfolioExperience() {
                       type="button"
                       onMouseEnter={() => setActiveDiscipline(idx)}
                       onClick={() => setActiveDiscipline(idx)}
-                      className={`flex w-full cursor-pointer items-center justify-between py-6 text-left transition-opacity ${
+                      className={`flex w-full cursor-pointer items-center justify-between py-5 text-left transition-opacity ${
                         isActive ? "opacity-100" : "opacity-45 hover:opacity-80"
                       }`}
                     >
@@ -760,7 +766,7 @@ export function PortfolioExperience() {
                 })}
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="lg:sticky lg:top-28 lg:col-span-6">
                 <a
                   href={`/project/${currentDiscipline.projectSlug}`}
                   onClick={(e) =>
@@ -768,7 +774,9 @@ export function PortfolioExperience() {
                   }
                   className={`group block overflow-hidden border ${
                     currentDiscipline.mat === "light"
-                      ? "border-[#161815]/12 bg-[#F6F5F0]"
+                      ? darkMode
+                        ? "border-[#EEEDE6]/15 bg-[#FFFFFF]"
+                        : "border-[#161815]/10 bg-[#FFFFFF]"
                       : "border-[#161815]/12 bg-[#161815]"
                   }`}
                 >
@@ -780,7 +788,7 @@ export function PortfolioExperience() {
                       loading="lazy"
                       className={
                         currentDiscipline.mat === "light"
-                          ? "h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-[1.02]"
+                          ? "h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.02]"
                           : currentDiscipline.mat === "web"
                             ? "h-full w-full scale-[1.03] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.05]"
                             : "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -789,7 +797,7 @@ export function PortfolioExperience() {
                   </div>
                 </a>
                 <p
-                  className={`mt-6 max-w-lg text-[15px] leading-[1.65] ${lightMuted}`}
+                  className={`mt-5 max-w-lg text-[15px] leading-[1.65] ${lightMuted}`}
                 >
                   {currentDiscipline.summary}
                 </p>
@@ -892,8 +900,8 @@ export function PortfolioExperience() {
             </div>
           </div>
 
-          <div className={`mt-20 border-t pt-10 ${lightRule}`}>
-            <p className="select-none whitespace-nowrap text-center text-[10.4vw] font-semibold leading-[0.88] tracking-[-0.055em] uppercase lg:text-[148px]">
+          <div className={`mt-20 overflow-hidden border-t pt-10 ${lightRule}`}>
+            <p className="select-none whitespace-nowrap text-center text-[clamp(1.85rem,8.3vw,132px)] font-semibold leading-[0.88] tracking-[-0.055em] uppercase">
               THIJMEN KOSTER
             </p>
           </div>

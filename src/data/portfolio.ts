@@ -278,13 +278,13 @@ export const projects: Project[] = [
         caption: "Spread — Zorg & Leven (zwart-wit architectuur, Medisch Centrum De Poort)",
         imageSrc: "/projects/drachten/spread-zorg.jpg",
         layout: "full",
-        fit: "contain",
+        fit: "cover",
       },
       {
         caption: "Spread — Onderwijs (kleurgrading en straatbeeld)",
         imageSrc: "/projects/drachten/spread-onderwijs.jpg",
         layout: "full",
-        fit: "contain",
+        fit: "cover",
       },
       {
         caption: "Detailfoto — Kikvorsperspectief op staalconstructie en lucht",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
         caption: "Spread — Water & Groen (reflectie en contrast)",
         imageSrc: "/projects/drachten/spread-water.jpg",
         layout: "full",
-        fit: "contain",
+        fit: "cover",
       },
       {
         caption: "Openings-spread — Colofon en primaire kleurvlakken",

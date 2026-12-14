@@ -59,7 +59,9 @@ export function CaseStudySheet({
             Case {String(projectIndex + 1).padStart(2, "0")} /{" "}
             {String(totalProjects).padStart(2, "0")}
           </span>
-          <span className="text-right">Klik naast het blad of druk Esc</span>
+          <span className="whitespace-nowrap text-right">
+            Klik ernaast of druk Esc
+          </span>
         </div>
 
         <div className="my-auto flex items-center justify-center px-6">
@@ -209,7 +211,7 @@ export function CaseStudySheet({
                         loading="lazy"
                         className={
                           plate.fit === "contain"
-                            ? "w-full object-contain p-4 sm:p-8"
+                            ? "w-full object-contain p-3 sm:p-5"
                             : "w-full object-cover"
                         }
                       />
